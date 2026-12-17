@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pddl-gui"
+version = "0.1.0"
+description = "A desktop GUI for editing PDDL files and running the FF / Metric-FF planners"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+keywords = ["pddl", "planning", "planner", "ff", "metric-ff", "gui", "qt"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "PyQt6>=6.5",
+    "PyQt6-QScintilla>=2.14",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7",
+    "bumpver>=2024",
+    "build>=1",
+    "twine>=5",
+]
+
+[project.scripts]
+pddl-gui = "pddl_gui.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.bumpver]
+current_version = "0.1.0"
+version_pattern = "MAJOR.MINOR.PATCH"
+commit_message = "bump version {old_version} -> {new_version}"
+tag_template = "v{new_version}"
+# Enable these once the project lives in a git repository:
+commit = false
+tag = false
+push = false
+
+[tool.bumpver.file_patterns]
+"pyproject.toml" = [
+    '^version = "{version}"$',
+    '^current_version = "{version}"$',
+]
+"src/pddl_gui/__init__.py" = ['^__version__ = "{version}"$']
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
