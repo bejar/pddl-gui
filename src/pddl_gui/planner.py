@@ -9,6 +9,8 @@ from pathlib import Path
 
 from PyQt6.QtCore import QObject, QProcess, QTimer, pyqtSignal
 
+from .i18n import _
+
 
 @dataclass
 class PlannerRun:
@@ -65,8 +67,10 @@ class Planner(QObject):
 
         if not planner_path or not os.path.isfile(planner_path):
             self._finish_error(
-                f"{planner_name} planner not found at '{planner_path or '(not configured)'}'. "
-                "Use Planner → Configure Planner Path… to set it."
+                _(
+                    "{planner} planner not found at '{path}'. "
+                    "Use Planner → Configure Planner Path… to set it."
+                ).format(planner=planner_name, path=planner_path or _("(not configured)"))
             )
             return
 
@@ -100,7 +104,11 @@ class Planner(QObject):
         if not self._active:
             return
         if error == QProcess.ProcessError.FailedToStart:
-            self._finish_error(f"Could not start the {self._planner_name} planner. Check the configured path.")
+            self._finish_error(
+                _("Could not start the {planner} planner. Check the configured path.").format(
+                    planner=self._planner_name
+                )
+            )
 
     def _on_finished(self, exit_code: int, exit_status: QProcess.ExitStatus) -> None:
         if not self._active or self._process is None:
@@ -110,9 +118,11 @@ class Planner(QObject):
         error = None
         if self._timed_out:
             seconds = self._timeout_ms / 1000
-            error = f"The planner timed out after {seconds:g} s and was stopped."
+            error = _("The planner timed out after {seconds} s and was stopped.").format(
+                seconds=f"{seconds:g}"
+            )
         elif exit_status == QProcess.ExitStatus.CrashExit:
-            error = f"The planner crashed (exit code {exit_code})."
+            error = _("The planner crashed (exit code {code}).").format(code=exit_code)
         self._finish(exit_code, stdout, stderr, error)
 
     def _finish_error(self, message: str) -> None:

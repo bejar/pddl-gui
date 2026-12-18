@@ -3,6 +3,8 @@
 A desktop GUI for editing PDDL domain and problem files and running them through
 [FF (Fast Forward)](https://fai.cs.uni-saarland.de/hoffmann/ff.html) or Metric-FF.
 
+Available in: [English](README.md) · [Español](README.es.md) · [Català](README.ca.md)
+
 ## Features
 
 - Tabbed PDDL editor built on QScintilla with PDDL syntax highlighting
@@ -14,6 +16,7 @@ A desktop GUI for editing PDDL domain and problem files and running them through
 - Planner output panel with raw and formatted views (plan-step table, length, time, cost)
 - Menu entries to configure each planner's path, switch between them, and save the
   planner output (Markdown, text or JSON)
+- English, Spanish and Catalan interface (View → Language)
 
 ## Requirements
 
@@ -57,8 +60,29 @@ and underlined in the editor.
 .venv/bin/python -m pytest
 ```
 
-The tests cover the PDDL parser/validator, domain/problem cross-checking and the FF
-output parser; they do not need a Qt display.
+The tests cover the PDDL parser/validator, domain/problem cross-checking, the FF
+output parser and the translation catalogs; they do not need a Qt display.
+
+## Localization
+
+The interface is available in English (default), Spanish and Catalan. Choose a
+language under **View → Language** (or leave *System default*); the change applies
+after restarting the application. Any `es_*` locale uses the Spanish catalog and any
+`ca_*` locale uses the Catalan one.
+
+Translations use gettext catalogs in `src/pddl_gui/locale/` (Qt's own `qtbase_es` /
+`qtbase_ca` translations are loaded for standard dialogs). After adding or changing
+translated strings:
+
+```bash
+pybabel extract -F babel.cfg -o src/pddl_gui/locale/pddl_gui.pot src/
+pybabel update -i src/pddl_gui/locale/pddl_gui.pot -d src/pddl_gui/locale
+# edit src/pddl_gui/locale/{es,ca}/LC_MESSAGES/pddl_gui.po
+pybabel compile -D pddl_gui -d src/pddl_gui/locale
+```
+
+The compiled `.mo` files are generated, not committed, and are bundled into the
+wheel by `[tool.setuptools.package-data]`.
 
 ## Versioning
 
@@ -75,12 +99,13 @@ The version lives in `pyproject.toml` and `src/pddl_gui/__init__.py` and is mana
 ```
 
 `bumpver update` rewrites every version location listed in `[tool.bumpver.file_patterns]`.
-Once the project is a git repository, set `commit = true`, `tag = true` and optionally
-`push = true` in `[tool.bumpver]` to commit and tag the bump automatically.
+To have bumpver commit, tag and push the bump automatically, set `commit = true`,
+`tag = true` and optionally `push = true` in `[tool.bumpver]`.
 
 ## Building and publishing to PyPI
 
 ```bash
+pybabel compile -D pddl_gui -d src/pddl_gui/locale   # bundle translations
 uv build                          # wheel + sdist in dist/
 .venv/bin/twine check dist/*
 .venv/bin/twine upload dist/*      # or: uv publish
@@ -94,14 +119,17 @@ Credentials can come from a PyPI API token (`TWINE_USERNAME=__token__`,
 
 ```
 src/pddl_gui/
-├─ app.py                 entry point
+├─ app.py                 entry point, language/translator setup
 ├─ main_window.py         menus, tabs, docks, save/validate/run workflow
 ├─ editor.py              PddlEditor (QScintilla widget)
 ├─ lexer.py               PDDL syntax highlighting
+├─ i18n.py                gettext helpers and language resolution
 ├─ planner.py             QProcess-based FF / Metric-FF runner
 ├─ output_panel.py        raw/formatted output + save
-├─ settings.py            QSettings (planner paths, active planner, timeout)
+├─ settings.py            QSettings (planner paths, active planner, language, timeout)
+├─ locale/                gettext catalogs (pddl_gui.pot, es/, ca/)
 └─ pddl/                  Qt-free tokenizer, parser, validator, FF output parser
+babel.cfg                 gettext extraction mapping
 resources/examples/       sample gripper domain and problem
 tests/                    pytest suite
 ```

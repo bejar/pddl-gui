@@ -34,6 +34,7 @@ dev = [
     "bumpver>=2024",
     "build>=1",
     "twine>=5",
+    "Babel>=2.14",
 ]
 
 [project.scripts]
@@ -41,6 +42,9 @@ pddl-gui = "pddl_gui.app:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+pddl_gui = ["locale/*/LC_MESSAGES/*.mo"]
 
 [tool.bumpver]
 current_version = "0.1.0"

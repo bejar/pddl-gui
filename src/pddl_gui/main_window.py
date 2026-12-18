@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import os
+import sys
 from pathlib import Path
 
-from PyQt6.QtCore import Qt
+from PyQt6.QtCore import QProcess, Qt
 from PyQt6.QtGui import QAction, QActionGroup, QColor, QKeySequence
 from PyQt6.QtWidgets import (
     QDockWidget,
@@ -20,6 +21,7 @@ from PyQt6.QtWidgets import (
 
 from . import __version__
 from .editor import PddlEditor
+from .i18n import _, ngettext
 from .output_panel import OutputPanel
 from .pddl.validator import (
     Diagnostic,
@@ -35,7 +37,7 @@ from .settings import (
     Settings,
 )
 
-PDDL_FILTER = "PDDL files (*.pddl *.PDDL);;All files (*)"
+LANGUAGE_SYSTEM = "system"
 
 
 class MainWindow(QMainWindow):
@@ -64,34 +66,34 @@ class MainWindow(QMainWindow):
     # -- setup ------------------------------------------------------------
 
     def _create_actions(self) -> None:
-        self.new_action = QAction("&New", self)
+        self.new_action = QAction(_("&New"), self)
         self.new_action.setShortcut(QKeySequence.StandardKey.New)
         self.new_action.triggered.connect(lambda: self._new_file())
 
-        self.open_action = QAction("&Open…", self)
+        self.open_action = QAction(_("&Open…"), self)
         self.open_action.setShortcut(QKeySequence.StandardKey.Open)
         self.open_action.triggered.connect(self._open_file)
 
-        self.save_action = QAction("&Save", self)
+        self.save_action = QAction(_("&Save"), self)
         self.save_action.setShortcut(QKeySequence.StandardKey.Save)
         self.save_action.triggered.connect(self._save)
 
-        self.save_as_action = QAction("Save &As…", self)
+        self.save_as_action = QAction(_("Save &As…"), self)
         self.save_as_action.setShortcut(QKeySequence.StandardKey.SaveAs)
         self.save_as_action.triggered.connect(lambda: self._save_as())
 
-        self.close_tab_action = QAction("&Close Tab", self)
+        self.close_tab_action = QAction(_("&Close Tab"), self)
         self.close_tab_action.setShortcut(QKeySequence.StandardKey.Close)
         self.close_tab_action.triggered.connect(self._close_current_tab)
 
-        self.quit_action = QAction("&Quit", self)
+        self.quit_action = QAction(_("&Quit"), self)
         self.quit_action.setShortcut(QKeySequence.StandardKey.Quit)
         self.quit_action.triggered.connect(self.close)
 
-        self.configure_ff_action = QAction("Configure &FF Planner Path…", self)
+        self.configure_ff_action = QAction(_("Configure &FF Planner Path…"), self)
         self.configure_ff_action.triggered.connect(lambda: self._configure_planner(PLANNER_FF))
 
-        self.configure_metric_ff_action = QAction("Configure &Metric-FF Planner Path…", self)
+        self.configure_metric_ff_action = QAction(_("Configure &Metric-FF Planner Path…"), self)
         self.configure_metric_ff_action.triggered.connect(
             lambda: self._configure_planner(PLANNER_METRIC_FF)
         )
@@ -115,22 +117,43 @@ class MainWindow(QMainWindow):
             lambda: self._set_active_planner(PLANNER_METRIC_FF)
         )
 
-        self.run_planner_action = QAction("&Run Planner", self)
+        self.run_planner_action = QAction(_("&Run Planner"), self)
         self.run_planner_action.setShortcut(QKeySequence("Ctrl+R"))
         self.run_planner_action.triggered.connect(self._run_planner)
 
-        self.save_output_action = QAction("Save Planner &Output…", self)
+        self.save_output_action = QAction(_("Save Planner &Output…"), self)
         self.save_output_action.setShortcut(QKeySequence("Ctrl+E"))
         self.save_output_action.setEnabled(False)
         self.save_output_action.triggered.connect(lambda: self.output_panel.save_output(self))
 
-        self.about_action = QAction("&About", self)
+        self.about_action = QAction(_("&About"), self)
         self.about_action.triggered.connect(self._show_about)
+
+        self.language_group = QActionGroup(self)
+        self.language_group.setExclusive(True)
+        self.language_actions: dict[str, QAction] = {}
+        for code, label in (
+            (LANGUAGE_SYSTEM, _("System default")),
+            ("en", "English"),
+            ("es", "Español"),
+            ("ca", "Català"),
+        ):
+            action = QAction(label, self)
+            action.setCheckable(True)
+            action.setData(code)
+            action.triggered.connect(lambda _checked=False, c=code: self._set_language(c))
+            self.language_group.addAction(action)
+            self.language_actions[code] = action
+        active_language_action = (
+            self.language_actions.get(self.settings.language)
+            or self.language_actions[LANGUAGE_SYSTEM]
+        )
+        active_language_action.setChecked(True)
 
     def _create_menus(self) -> None:
         menu_bar = self.menuBar()
 
-        file_menu = menu_bar.addMenu("&File")
+        file_menu = menu_bar.addMenu(_("&File"))
         file_menu.addAction(self.new_action)
         file_menu.addAction(self.open_action)
         file_menu.addSeparator()
@@ -140,48 +163,52 @@ class MainWindow(QMainWindow):
         file_menu.addAction(self.close_tab_action)
         file_menu.addAction(self.quit_action)
 
-        planner_menu = menu_bar.addMenu("&Planner")
+        planner_menu = menu_bar.addMenu(_("&Planner"))
         planner_menu.addAction(self.configure_ff_action)
         planner_menu.addAction(self.configure_metric_ff_action)
-        use_menu = planner_menu.addMenu("&Use Planner")
+        use_menu = planner_menu.addMenu(_("&Use Planner"))
         use_menu.addAction(self.use_ff_action)
         use_menu.addAction(self.use_metric_ff_action)
         planner_menu.addSeparator()
         planner_menu.addAction(self.run_planner_action)
         planner_menu.addAction(self.save_output_action)
 
-        edit_menu = menu_bar.addMenu("&Edit")
+        edit_menu = menu_bar.addMenu(_("&Edit"))
         for label, shortcut, method in (
-            ("&Undo", QKeySequence.StandardKey.Undo, "undo"),
-            ("&Redo", QKeySequence.StandardKey.Redo, "redo"),
-            ("Cu&t", QKeySequence.StandardKey.Cut, "cut"),
-            ("&Copy", QKeySequence.StandardKey.Copy, "copy"),
-            ("&Paste", QKeySequence.StandardKey.Paste, "paste"),
-            ("Select &All", QKeySequence.StandardKey.SelectAll, "selectAll"),
+            (_("&Undo"), QKeySequence.StandardKey.Undo, "undo"),
+            (_("&Redo"), QKeySequence.StandardKey.Redo, "redo"),
+            (_("Cu&t"), QKeySequence.StandardKey.Cut, "cut"),
+            (_("&Copy"), QKeySequence.StandardKey.Copy, "copy"),
+            (_("&Paste"), QKeySequence.StandardKey.Paste, "paste"),
+            (_("Select &All"), QKeySequence.StandardKey.SelectAll, "selectAll"),
         ):
             action = QAction(label, self)
             action.setShortcut(shortcut)
             action.triggered.connect(lambda _checked=False, m=method: self._call_editor(m))
             edit_menu.addAction(action)
 
-        view_menu = menu_bar.addMenu("&View")
+        view_menu = menu_bar.addMenu(_("&View"))
         view_menu.addAction(self.output_dock.toggleViewAction())
         view_menu.addAction(self.diagnostics_dock.toggleViewAction())
+        view_menu.addSeparator()
+        language_menu = view_menu.addMenu(_("&Language"))
+        for action in self.language_group.actions():
+            language_menu.addAction(action)
 
-        help_menu = menu_bar.addMenu("&Help")
+        help_menu = menu_bar.addMenu(_("&Help"))
         help_menu.addAction(self.about_action)
 
     def _create_docks(self) -> None:
         self.output_panel = OutputPanel(self)
         self.output_panel.save_button.clicked.connect(lambda: self.output_panel.save_output(self))
-        self.output_dock = QDockWidget("Planner Output", self)
+        self.output_dock = QDockWidget(_("Planner Output"), self)
         self.output_dock.setObjectName("planner_output_dock")
         self.output_dock.setWidget(self.output_panel)
         self.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, self.output_dock)
 
         self.diagnostics_list = QListWidget()
         self.diagnostics_list.itemActivated.connect(self._goto_diagnostic)
-        self.diagnostics_dock = QDockWidget("Diagnostics", self)
+        self.diagnostics_dock = QDockWidget(_("Diagnostics"), self)
         self.diagnostics_dock.setObjectName("diagnostics_dock")
         self.diagnostics_dock.setWidget(self.diagnostics_list)
         self.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, self.diagnostics_dock)
@@ -201,7 +228,13 @@ class MainWindow(QMainWindow):
         kind = self.settings.active_planner
         path = self.settings.planner_path(kind)
         label = PLANNER_LABELS[kind]
-        self.planner_path_label.setText(f"{label}: {path}" if path else f"{label}: not configured")
+        self.planner_path_label.setText(
+            f"{label}: {path}" if path else _("{planner}: not configured").format(planner=label)
+        )
+
+    @staticmethod
+    def _pddl_filter() -> str:
+        return _("PDDL files (*.pddl *.PDDL);;All files (*)")
 
     # -- documents ---------------------------------------------------------
 
@@ -226,7 +259,9 @@ class MainWindow(QMainWindow):
         self._add_editor_tab(editor, "untitled.pddl")
 
     def _open_file(self) -> None:
-        path, _ = QFileDialog.getOpenFileName(self, "Open PDDL file", "", PDDL_FILTER)
+        path, _selected = QFileDialog.getOpenFileName(
+            self, _("Open PDDL file"), "", self._pddl_filter()
+        )
         if not path:
             return
         for index in range(self.tabs.count()):
@@ -237,7 +272,7 @@ class MainWindow(QMainWindow):
         try:
             text = Path(path).read_text(encoding="utf-8")
         except OSError as exc:
-            QMessageBox.critical(self, "Open failed", str(exc))
+            QMessageBox.critical(self, _("Open failed"), str(exc))
             return
         editor = PddlEditor(file_path=path)
         editor.set_text(text)
@@ -254,8 +289,8 @@ class MainWindow(QMainWindow):
         if editor.is_modified:
             answer = QMessageBox.question(
                 self,
-                "Unsaved changes",
-                f"Save changes to {self._tab_title(editor).lstrip('*')}?",
+                _("Unsaved changes"),
+                _("Save changes to {name}?").format(name=self._tab_title(editor).lstrip("*")),
                 QMessageBox.StandardButton.Save
                 | QMessageBox.StandardButton.Discard
                 | QMessageBox.StandardButton.Cancel,
@@ -290,12 +325,13 @@ class MainWindow(QMainWindow):
         line, column = editor.getCursorPosition()
         balance = editor.paren_balance()
         if balance == 0:
-            balance_text = "parentheses balanced"
+            balance_text = _("parentheses balanced")
         elif balance > 0:
-            balance_text = f"{balance} unclosed '('"
+            balance_text = _("{count} unclosed '('").format(count=balance)
         else:
-            balance_text = f"{-balance} unmatched ')'"
-        self.status_label.setText(f"Ln {line + 1}, Col {column + 1}    {balance_text}")
+            balance_text = _("{count} unmatched ')'").format(count=-balance)
+        position = _("Ln {line}, Col {column}").format(line=line + 1, column=column + 1)
+        self.status_label.setText(f"{position}    {balance_text}")
 
     # -- saving and validation ---------------------------------------------
 
@@ -357,15 +393,20 @@ class MainWindow(QMainWindow):
         diagnostics = self._validate_and_show(editor)
         errors = [diagnostic for diagnostic in diagnostics if diagnostic.severity == "error"]
         if errors:
+            file_name = self._tab_title(editor).lstrip("*")
+            message = ngettext(
+                "{count} error found in {file}.",
+                "{count} errors found in {file}.",
+                len(errors),
+            ).format(count=len(errors), file=file_name)
             box = QMessageBox(
                 QMessageBox.Icon.Warning,
-                "Syntax check failed",
-                f"{len(errors)} error(s) found in {self._tab_title(editor).lstrip('*')}.\n\n"
-                "The file has not been saved yet.",
+                _("Syntax check failed"),
+                f"{message}\n\n{_('The file has not been saved yet.')}",
                 parent=self,
             )
-            save_button = box.addButton("Save anyway", QMessageBox.ButtonRole.AcceptRole)
-            box.addButton("Cancel", QMessageBox.ButtonRole.RejectRole)
+            save_button = box.addButton(_("Save anyway"), QMessageBox.ButtonRole.AcceptRole)
+            box.addButton(_("Cancel"), QMessageBox.ButtonRole.RejectRole)
             box.exec()
             if box.clickedButton() is not save_button:
                 return False
@@ -379,7 +420,9 @@ class MainWindow(QMainWindow):
             return False
         kind = classify(editor.text())
         default = editor.file_path or ("problem.pddl" if kind == "problem" else "domain.pddl")
-        path, _ = QFileDialog.getSaveFileName(self, "Save PDDL file", default, PDDL_FILTER)
+        path, _selected = QFileDialog.getSaveFileName(
+            self, _("Save PDDL file"), default, self._pddl_filter()
+        )
         if not path:
             return False
         if not Path(path).suffix:
@@ -390,14 +433,14 @@ class MainWindow(QMainWindow):
         try:
             Path(path).write_text(editor.text(), encoding="utf-8")
         except OSError as exc:
-            QMessageBox.critical(self, "Save failed", str(exc))
+            QMessageBox.critical(self, _("Save failed"), str(exc))
             return False
         editor.file_path = path
         editor.is_modified = False
         index = self.tabs.indexOf(editor)
         if index != -1:
             self.tabs.setTabText(index, os.path.basename(path))
-        self.statusBar().showMessage(f"Saved {path}", 4000)
+        self.statusBar().showMessage(_("Saved {path}").format(path=path), 4000)
         self._update_status()
         return True
 
@@ -409,35 +452,57 @@ class MainWindow(QMainWindow):
         if not action.isChecked():
             action.setChecked(True)
         self._refresh_planner_path_label()
-        self.statusBar().showMessage(f"Using the {PLANNER_LABELS[kind]} planner", 4000)
+        self.statusBar().showMessage(
+            _("Using the {planner} planner").format(planner=PLANNER_LABELS[kind]), 4000
+        )
 
     def _configure_planner(self, kind: str) -> None:
         current = self.settings.planner_path(kind)
         start_dir = os.path.dirname(current) if current else os.path.expanduser("~")
         label = PLANNER_LABELS[kind]
-        path, _ = QFileDialog.getOpenFileName(
+        path, _selected = QFileDialog.getOpenFileName(
             self,
-            f"Select the {label} planner executable",
+            _("Select the {planner} planner executable").format(planner=label),
             start_dir,
-            "All files (*);;Executables (*.exe)",
+            _("All files (*);;Executables (*.exe)"),
         )
         if not path:
             return
         self.settings.set_planner_path(kind, path)
         self._refresh_planner_path_label()
-        self.statusBar().showMessage(f"{label} planner path set to {path}", 5000)
+        self.statusBar().showMessage(
+            _("{planner} planner path set to {path}").format(planner=label, path=path), 5000
+        )
+
+    def _set_language(self, code: str) -> None:
+        if code == self.settings.language:
+            return
+        self.settings.language = code
+        box = QMessageBox(
+            QMessageBox.Icon.Information,
+            _("Language change"),
+            _("The language will change after restarting PDDL GUI."),
+            parent=self,
+        )
+        restart_button = box.addButton(_("Restart now"), QMessageBox.ButtonRole.AcceptRole)
+        box.addButton(_("Later"), QMessageBox.ButtonRole.RejectRole)
+        box.exec()
+        if box.clickedButton() is restart_button and self.close():
+            QProcess.startDetached(sys.executable, ["-m", "pddl_gui"])
 
     def _run_planner(self) -> None:
         if self.planner.is_running():
-            QMessageBox.information(self, "Planner running", "The planner is already running.")
+            QMessageBox.information(
+                self, _("Planner running"), _("The planner is already running.")
+            )
             return
         domain_editor = self._find_editor("domain")
         problem_editor = self._find_editor("problem")
         if domain_editor is None or problem_editor is None:
             QMessageBox.warning(
                 self,
-                "Cannot run the planner",
-                "Open a PDDL domain file and a PDDL problem file first.",
+                _("Cannot run the planner"),
+                _("Open a PDDL domain file and a PDDL problem file first."),
             )
             return
         kind = self.settings.active_planner
@@ -446,12 +511,14 @@ class MainWindow(QMainWindow):
         if not planner_path or not os.path.isfile(planner_path):
             box = QMessageBox(
                 QMessageBox.Icon.Information,
-                f"{label} planner not configured",
-                f"The path to the {label} planner is not configured. Configure it now?",
+                _("{planner} planner not configured").format(planner=label),
+                _("The path to the {planner} planner is not configured. Configure it now?").format(
+                    planner=label
+                ),
                 parent=self,
             )
-            configure_button = box.addButton("Configure…", QMessageBox.ButtonRole.AcceptRole)
-            box.addButton("Cancel", QMessageBox.ButtonRole.RejectRole)
+            configure_button = box.addButton(_("Configure…"), QMessageBox.ButtonRole.AcceptRole)
+            box.addButton(_("Cancel"), QMessageBox.ButtonRole.RejectRole)
             box.exec()
             if box.clickedButton() is not configure_button:
                 return
@@ -459,7 +526,7 @@ class MainWindow(QMainWindow):
             planner_path = self.settings.planner_path(kind)
             if not planner_path:
                 return
-        self.statusBar().showMessage(f"Running {label} planner…")
+        self.statusBar().showMessage(_("Running {planner} planner…").format(planner=label))
         self.output_dock.show()
         self.output_dock.raise_()
         self.planner.run(
@@ -479,21 +546,27 @@ class MainWindow(QMainWindow):
         if run.error:
             self.statusBar().showMessage(run.error, 8000)
         elif plan is not None and plan.solved:
-            self.statusBar().showMessage(
-                f"{run.planner_name}: plan found ({len(plan.steps)} steps)", 8000
-            )
+            message = ngettext(
+                "{planner}: plan found ({count} step)",
+                "{planner}: plan found ({count} steps)",
+                len(plan.steps),
+            ).format(planner=run.planner_name, count=len(plan.steps))
+            self.statusBar().showMessage(message, 8000)
         else:
-            self.statusBar().showMessage(f"{run.planner_name}: no plan found.", 8000)
+            self.statusBar().showMessage(
+                _("{planner}: no plan found.").format(planner=run.planner_name), 8000
+            )
 
     # -- misc ---------------------------------------------------------------
 
     def _show_about(self) -> None:
         QMessageBox.about(
             self,
-            "About PDDL GUI",
+            _("About PDDL GUI"),
             f"<b>PDDL GUI</b> {__version__}<br>"
-            "Edit PDDL domain and problem files, validate them, and run the FF or Metric-FF planner.<br><br>"
-            "Built with PyQt6 and QScintilla.",
+            + _("Edit PDDL domain and problem files, validate them, and run the FF or Metric-FF planner.")
+            + "<br><br>"
+            + _("Built with PyQt6 and QScintilla."),
         )
 
     def closeEvent(self, event) -> None:
@@ -505,8 +578,12 @@ class MainWindow(QMainWindow):
         if modified:
             answer = QMessageBox.question(
                 self,
-                "Unsaved changes",
-                f"{len(modified)} file(s) have unsaved changes. Quit anyway?",
+                _("Unsaved changes"),
+                ngettext(
+                    "{count} file has unsaved changes. Quit anyway?",
+                    "{count} files have unsaved changes. Quit anyway?",
+                    len(modified),
+                ).format(count=len(modified)),
                 QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
                 QMessageBox.StandardButton.No,
             )

@@ -16,7 +16,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install build tooling
-        run: python -m pip install --upgrade build twine
+        run: python -m pip install --upgrade build twine Babel
+      - name: Compile translation catalogs
+        run: pybabel compile -D pddl_gui -d src/pddl_gui/locale
       - name: Build wheel and sdist
         run: python -m build
       - name: Check distributions

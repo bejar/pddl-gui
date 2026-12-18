@@ -39,6 +39,16 @@ class Settings:
         self._settings.sync()
 
     @property
+    def language(self) -> str:
+        """Saved UI language: 'system', 'en', 'es' or 'ca'."""
+        return str(self._settings.value("ui/language", "system") or "system")
+
+    @language.setter
+    def language(self, value: str) -> None:
+        self._settings.setValue("ui/language", value)
+        self._settings.sync()
+
+    @property
     def ff_path(self) -> str:
         """Backwards-compatible accessor for the non-metric FF path."""
         return self.planner_path(PLANNER_FF)

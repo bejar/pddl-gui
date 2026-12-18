@@ -5,6 +5,8 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
+from ..i18n import _
+
 _STEP_RE = re.compile(r"^\s*(?:step\s+)?(\d+)\s*:\s*(.+?)\s*$", re.IGNORECASE)
 _TIME_RE = re.compile(r"time spent\s*:\s*([0-9.]+)\s*seconds?", re.IGNORECASE)
 _COST_RE = re.compile(r"(?:plan cost|cost)\s*:\s*([0-9.]+)", re.IGNORECASE)
@@ -51,21 +53,26 @@ class PlanResult:
         }
 
     def to_markdown(self) -> str:
-        lines = ["# Planner output", ""]
-        lines.append(f"**Status:** {'plan found' if self.solved else 'no plan found'}")
+        lines = [f"# {_('Planner output')}", ""]
+        status = _("plan found") if self.solved else _("no plan found")
+        lines.append(f"**{_('Status')}:** {status}")
         if self.plan_length is not None:
-            lines.append(f"**Plan length:** {self.plan_length}")
+            lines.append(f"**{_('Plan length')}:** {self.plan_length}")
         if self.time_spent is not None:
-            lines.append(f"**Time spent:** {self.time_spent:g} s")
+            lines.append(f"**{_('Time spent')}:** {self.time_spent:g} s")
         if self.cost is not None:
-            lines.append(f"**Cost:** {self.cost:g}")
+            lines.append(f"**{_('Cost')}:** {self.cost:g}")
         if self.steps:
-            lines += ["", "| Step | Action | Arguments |", "| ---: | --- | --- |"]
+            lines += [
+                "",
+                f"| {_('Step')} | {_('Action')} | {_('Arguments')} |",
+                "| ---: | --- | --- |",
+            ]
             for step in self.steps:
                 arguments = " ".join(step.arguments)
                 lines.append(f"| {step.index} | `{step.action}` | {arguments} |")
         if self.messages:
-            lines += ["", "## Messages", ""]
+            lines += ["", f"## {_('Messages')}", ""]
             lines += [f"- {message}" for message in self.messages]
         return "\n".join(lines) + "\n"
 

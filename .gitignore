@@ -19,6 +19,9 @@ venv/
 *.whl
 *.tar.gz
 
+# Compiled translation catalogs (built from the .po files)
+*.mo
+
 # OS / editors
 .DS_Store
 Thumbs.db

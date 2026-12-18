@@ -80,7 +80,7 @@ def test_predicate_arity_mismatch_is_a_warning():
     info = extract_domain_info(DOMAIN)
     problem = PROBLEM.replace("(at ball1 rooma)", "(at ball1)")
     diagnostics = validate_source(problem, info)
-    assert any("expects 2 argument(s)" in d.message for d in warnings(diagnostics))
+    assert any("expects 2 arguments" in d.message for d in warnings(diagnostics))
 
 
 def test_unknown_action_keyword_is_a_warning():

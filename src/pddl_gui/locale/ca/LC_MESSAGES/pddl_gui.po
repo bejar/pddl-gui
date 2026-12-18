@@ -1,0 +1,683 @@
+# Catalan translations for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-18 09:04+0100\n"
+"PO-Revision-Date: 2026-12-18 09:05+0100\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ca\n"
+"Language-Team: ca <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: src/pddl_gui/main_window.py:69
+msgid "&New"
+msgstr "&Nou"
+
+#: src/pddl_gui/main_window.py:73
+msgid "&Open…"
+msgstr "&Obre…"
+
+#: src/pddl_gui/main_window.py:77
+msgid "&Save"
+msgstr "&Desa"
+
+#: src/pddl_gui/main_window.py:81
+msgid "Save &As…"
+msgstr "Desa &com a…"
+
+#: src/pddl_gui/main_window.py:85
+msgid "&Close Tab"
+msgstr "&Tanca la pestanya"
+
+#: src/pddl_gui/main_window.py:89
+msgid "&Quit"
+msgstr "&Surt"
+
+#: src/pddl_gui/main_window.py:93
+msgid "Configure &FF Planner Path…"
+msgstr "Configura el camí del planificador &FF…"
+
+#: src/pddl_gui/main_window.py:96
+msgid "Configure &Metric-FF Planner Path…"
+msgstr "Configura el camí del planificador &Metric-FF…"
+
+#: src/pddl_gui/main_window.py:120
+msgid "&Run Planner"
+msgstr "&Executa el planificador"
+
+#: src/pddl_gui/main_window.py:124
+msgid "Save Planner &Output…"
+msgstr "Desa la &sortida del planificador…"
+
+#: src/pddl_gui/main_window.py:129
+msgid "&About"
+msgstr "&Quant a"
+
+#: src/pddl_gui/main_window.py:136
+msgid "System default"
+msgstr "Per defecte del sistema"
+
+#: src/pddl_gui/main_window.py:156
+msgid "&File"
+msgstr "&Fitxer"
+
+#: src/pddl_gui/main_window.py:166
+msgid "&Planner"
+msgstr "&Planificador"
+
+#: src/pddl_gui/main_window.py:169
+msgid "&Use Planner"
+msgstr "&Usa el planificador"
+
+#: src/pddl_gui/main_window.py:176
+msgid "&Edit"
+msgstr "&Edició"
+
+#: src/pddl_gui/main_window.py:178
+msgid "&Undo"
+msgstr "&Desfés"
+
+#: src/pddl_gui/main_window.py:179
+msgid "&Redo"
+msgstr "&Refés"
+
+#: src/pddl_gui/main_window.py:180
+msgid "Cu&t"
+msgstr "Ret&alla"
+
+#: src/pddl_gui/main_window.py:181
+msgid "&Copy"
+msgstr "&Copia"
+
+#: src/pddl_gui/main_window.py:182
+msgid "&Paste"
+msgstr "&Enganxa"
+
+#: src/pddl_gui/main_window.py:183
+msgid "Select &All"
+msgstr "Selecciona-ho &tot"
+
+#: src/pddl_gui/main_window.py:190
+msgid "&View"
+msgstr "&Visualitza"
+
+#: src/pddl_gui/main_window.py:194
+msgid "&Language"
+msgstr "&Idioma"
+
+#: src/pddl_gui/main_window.py:198
+msgid "&Help"
+msgstr "&Ajuda"
+
+#: src/pddl_gui/main_window.py:204
+msgid "Planner Output"
+msgstr "Sortida del planificador"
+
+#: src/pddl_gui/main_window.py:211
+msgid "Diagnostics"
+msgstr "Diagnòstics"
+
+#: src/pddl_gui/main_window.py:232
+#, python-brace-format
+msgid "{planner}: not configured"
+msgstr "{planner}: no configurat"
+
+#: src/pddl_gui/main_window.py:237
+msgid "PDDL files (*.pddl *.PDDL);;All files (*)"
+msgstr "Fitxers PDDL (*.pddl *.PDDL);;Tots els fitxers (*)"
+
+#: src/pddl_gui/main_window.py:263
+msgid "Open PDDL file"
+msgstr "Obre un fitxer PDDL"
+
+#: src/pddl_gui/main_window.py:275
+msgid "Open failed"
+msgstr "No s'ha pogut obrir"
+
+#: src/pddl_gui/main_window.py:292 src/pddl_gui/main_window.py:581
+msgid "Unsaved changes"
+msgstr "Canvis sense desar"
+
+#: src/pddl_gui/main_window.py:293
+#, python-brace-format
+msgid "Save changes to {name}?"
+msgstr "Vols desar els canvis a {name}?"
+
+#: src/pddl_gui/main_window.py:328
+msgid "parentheses balanced"
+msgstr "parèntesis equilibrats"
+
+#: src/pddl_gui/main_window.py:330
+#, python-brace-format
+msgid "{count} unclosed '('"
+msgstr "{count} '(' sense tancar"
+
+#: src/pddl_gui/main_window.py:332
+#, python-brace-format
+msgid "{count} unmatched ')'"
+msgstr "{count} ')' sense parella"
+
+#: src/pddl_gui/main_window.py:333
+#, python-brace-format
+msgid "Ln {line}, Col {column}"
+msgstr "Lín. {line}, Col. {column}"
+
+#: src/pddl_gui/main_window.py:398
+#, python-brace-format
+msgid "{count} error found in {file}."
+msgid_plural "{count} errors found in {file}."
+msgstr[0] "S'ha trobat {count} error a {file}."
+msgstr[1] "S'han trobat {count} errors a {file}."
+msgstr[2] ""
+
+#: src/pddl_gui/main_window.py:404
+msgid "Syntax check failed"
+msgstr "Error de sintaxi"
+
+#: src/pddl_gui/main_window.py:405
+msgid "The file has not been saved yet."
+msgstr "El fitxer encara no s'ha desat."
+
+#: src/pddl_gui/main_window.py:408
+msgid "Save anyway"
+msgstr "Desa-ho igualment"
+
+#: src/pddl_gui/main_window.py:409 src/pddl_gui/main_window.py:521
+msgid "Cancel"
+msgstr "Cancel·la"
+
+#: src/pddl_gui/main_window.py:424
+msgid "Save PDDL file"
+msgstr "Desa el fitxer PDDL"
+
+#: src/pddl_gui/main_window.py:436 src/pddl_gui/output_panel.py:163
+msgid "Save failed"
+msgstr "No s'ha pogut desar"
+
+#: src/pddl_gui/main_window.py:443
+#, python-brace-format
+msgid "Saved {path}"
+msgstr "Desat: {path}"
+
+#: src/pddl_gui/main_window.py:456
+#, python-brace-format
+msgid "Using the {planner} planner"
+msgstr "S'està usant el planificador {planner}"
+
+#: src/pddl_gui/main_window.py:465
+#, python-brace-format
+msgid "Select the {planner} planner executable"
+msgstr "Selecciona l'executable del planificador {planner}"
+
+#: src/pddl_gui/main_window.py:467
+msgid "All files (*);;Executables (*.exe)"
+msgstr "Tots els fitxers (*);;Executables (*.exe)"
+
+#: src/pddl_gui/main_window.py:474
+#, python-brace-format
+msgid "{planner} planner path set to {path}"
+msgstr "Camí del planificador {planner} establert a {path}"
+
+#: src/pddl_gui/main_window.py:483
+msgid "Language change"
+msgstr "Canvi d'idioma"
+
+#: src/pddl_gui/main_window.py:484
+msgid "The language will change after restarting PDDL GUI."
+msgstr "L'idioma canviarà en reiniciar PDDL GUI."
+
+#: src/pddl_gui/main_window.py:487
+msgid "Restart now"
+msgstr "Reinicia ara"
+
+#: src/pddl_gui/main_window.py:488
+msgid "Later"
+msgstr "Més tard"
+
+#: src/pddl_gui/main_window.py:496
+msgid "Planner running"
+msgstr "Planificador en execució"
+
+#: src/pddl_gui/main_window.py:496
+msgid "The planner is already running."
+msgstr "El planificador ja s'està executant."
+
+#: src/pddl_gui/main_window.py:504
+msgid "Cannot run the planner"
+msgstr "No es pot executar el planificador"
+
+#: src/pddl_gui/main_window.py:505
+msgid "Open a PDDL domain file and a PDDL problem file first."
+msgstr "Obre primer un fitxer de domini PDDL i un de problema PDDL."
+
+#: src/pddl_gui/main_window.py:514
+#, python-brace-format
+msgid "{planner} planner not configured"
+msgstr "Planificador {planner} sense configurar"
+
+#: src/pddl_gui/main_window.py:515
+#, python-brace-format
+msgid "The path to the {planner} planner is not configured. Configure it now?"
+msgstr "El camí del planificador {planner} no està configurat. Vols configurar-lo ara?"
+
+#: src/pddl_gui/main_window.py:520
+msgid "Configure…"
+msgstr "Configura…"
+
+#: src/pddl_gui/main_window.py:529
+#, python-brace-format
+msgid "Running {planner} planner…"
+msgstr "S'està executant el planificador {planner}…"
+
+#: src/pddl_gui/main_window.py:550
+#, python-brace-format
+msgid "{planner}: plan found ({count} step)"
+msgid_plural "{planner}: plan found ({count} steps)"
+msgstr[0] "{planner}: pla trobat ({count} pas)"
+msgstr[1] "{planner}: pla trobat ({count} passos)"
+msgstr[2] ""
+
+#: src/pddl_gui/main_window.py:557
+#, python-brace-format
+msgid "{planner}: no plan found."
+msgstr "{planner}: no s'ha trobat cap pla."
+
+#: src/pddl_gui/main_window.py:565
+msgid "About PDDL GUI"
+msgstr "Quant a PDDL GUI"
+
+#: src/pddl_gui/main_window.py:567
+msgid "Edit PDDL domain and problem files, validate them, and run the FF or Metric-FF planner."
+msgstr "Edita fitxers de domini i problema PDDL, valida'ls i executa el planificador FF o Metric-FF."
+
+#: src/pddl_gui/main_window.py:569
+msgid "Built with PyQt6 and QScintilla."
+msgstr "Creat amb PyQt6 i QScintilla."
+
+#: src/pddl_gui/main_window.py:583
+#, python-brace-format
+msgid "{count} file has unsaved changes. Quit anyway?"
+msgid_plural "{count} files have unsaved changes. Quit anyway?"
+msgstr[0] "{count} fitxer té canvis sense desar. Vols sortir igualment?"
+msgstr[1] "{count} fitxers tenen canvis sense desar. Vols sortir igualment?"
+msgstr[2] ""
+
+#: src/pddl_gui/output_panel.py:39 src/pddl_gui/pddl/ff_output.py:56
+msgid "Planner output"
+msgstr "Sortida del planificador"
+
+#: src/pddl_gui/output_panel.py:42
+msgid "Save Output…"
+msgstr "Desa la sortida…"
+
+#: src/pddl_gui/output_panel.py:52
+msgid "Raw"
+msgstr "Sense format"
+
+#: src/pddl_gui/output_panel.py:57
+msgid "Run the planner to see output."
+msgstr "Executa el planificador per veure la sortida."
+
+#: src/pddl_gui/output_panel.py:62 src/pddl_gui/pddl/ff_output.py:68
+msgid "Step"
+msgstr "Pas"
+
+#: src/pddl_gui/output_panel.py:62 src/pddl_gui/pddl/ff_output.py:68
+msgid "Action"
+msgstr "Acció"
+
+#: src/pddl_gui/output_panel.py:62 src/pddl_gui/pddl/ff_output.py:68
+msgid "Arguments"
+msgstr "Arguments"
+
+#: src/pddl_gui/output_panel.py:73
+msgid "Planner messages"
+msgstr "Missatges del planificador"
+
+#: src/pddl_gui/output_panel.py:76
+msgid "Formatted"
+msgstr "Amb format"
+
+#: src/pddl_gui/output_panel.py:84
+#, python-brace-format
+msgid "{planner} planner output"
+msgstr "Sortida del planificador {planner}"
+
+#: src/pddl_gui/output_panel.py:97
+msgid "Planner timed out."
+msgstr "El planificador ha esgotat el temps d'espera."
+
+#: src/pddl_gui/output_panel.py:102
+#, python-brace-format
+msgid "Plan found: {count} step."
+msgid_plural "Plan found: {count} steps."
+msgstr[0] "Pla trobat: {count} pas."
+msgstr[1] "Pla trobat: {count} passos."
+msgstr[2] ""
+
+#: src/pddl_gui/output_panel.py:107
+#, python-brace-format
+msgid "Time spent: {time} s."
+msgstr "Temps emprat: {time} s."
+
+#: src/pddl_gui/output_panel.py:110
+msgid "No plan found."
+msgstr "No s'ha trobat cap pla."
+
+#: src/pddl_gui/output_panel.py:132 src/pddl_gui/output_panel.py:141
+msgid "Save planner output"
+msgstr "Desa la sortida del planificador"
+
+#: src/pddl_gui/output_panel.py:132
+msgid "Run the planner first."
+msgstr "Executa primer el planificador."
+
+#: src/pddl_gui/output_panel.py:136
+msgid "Markdown (*.md)"
+msgstr "Markdown (*.md)"
+
+#: src/pddl_gui/output_panel.py:137
+msgid "Text (*.txt)"
+msgstr "Text (*.txt)"
+
+#: src/pddl_gui/output_panel.py:138
+msgid "JSON (*.json)"
+msgstr "JSON (*.json)"
+
+#: src/pddl_gui/planner.py:71
+#, python-brace-format
+msgid "{planner} planner not found at '{path}'. Use Planner → Configure Planner Path… to set it."
+msgstr ""
+"No s'ha trobat el planificador {planner} a '{path}'. Fes servir Planificador → Configura el camí "
+"del planificador… per establir-lo."
+
+#: src/pddl_gui/planner.py:73
+msgid "(not configured)"
+msgstr "(sense configurar)"
+
+#: src/pddl_gui/planner.py:108
+#, python-brace-format
+msgid "Could not start the {planner} planner. Check the configured path."
+msgstr "No s'ha pogut iniciar el planificador {planner}. Comprova el camí configurat."
+
+#: src/pddl_gui/planner.py:121
+#, python-brace-format
+msgid "The planner timed out after {seconds} s and was stopped."
+msgstr "El planificador ha superat el límit de {seconds} s i s'ha aturat."
+
+#: src/pddl_gui/planner.py:125
+#, python-brace-format
+msgid "The planner crashed (exit code {code})."
+msgstr "El planificador s'ha bloquejat (codi de sortida {code})."
+
+#: src/pddl_gui/pddl/ff_output.py:57
+msgid "plan found"
+msgstr "pla trobat"
+
+#: src/pddl_gui/pddl/ff_output.py:57
+msgid "no plan found"
+msgstr "no s'ha trobat cap pla"
+
+#: src/pddl_gui/pddl/ff_output.py:58
+msgid "Status"
+msgstr "Estat"
+
+#: src/pddl_gui/pddl/ff_output.py:60
+msgid "Plan length"
+msgstr "Longitud del pla"
+
+#: src/pddl_gui/pddl/ff_output.py:62
+msgid "Time spent"
+msgstr "Temps emprat"
+
+#: src/pddl_gui/pddl/ff_output.py:64
+msgid "Cost"
+msgstr "Cost"
+
+#: src/pddl_gui/pddl/ff_output.py:75
+msgid "Messages"
+msgstr "Missatges"
+
+#: src/pddl_gui/pddl/parser.py:53
+msgid "Unmatched ')'"
+msgstr "')' sense parella"
+
+#: src/pddl_gui/pddl/parser.py:69
+msgid "Unclosed '(' opened here"
+msgstr "'(' sense tancar obert aquí"
+
+#: src/pddl_gui/pddl/validator.py:126
+msgid "File is empty"
+msgstr "El fitxer és buit"
+
+#: src/pddl_gui/pddl/validator.py:130
+msgid "Extra top-level expression after the first one"
+msgstr "Expressió de nivell superior addicional després de la primera"
+
+#: src/pddl_gui/pddl/validator.py:134
+msgid "Expected a top-level '(define ...)' expression"
+msgstr "S'esperava una expressió de nivell superior '(define ...)'"
+
+#: src/pddl_gui/pddl/validator.py:136
+msgid "Top-level expression must start with 'define'"
+msgstr "L'expressió de nivell superior ha de començar per 'define'"
+
+#: src/pddl_gui/pddl/validator.py:150 src/pddl_gui/pddl/validator.py:162
+msgid "Expected '(domain <name>)' or '(problem <name>)' after 'define'"
+msgstr "S'esperava '(domain <nom>)' o '(problem <nom>)' després de 'define'"
+
+#: src/pddl_gui/pddl/validator.py:168
+msgid "Domain header must look like '(domain <name>)'"
+msgstr "La capçalera del domini ha de tenir la forma '(domain <nom>)'"
+
+#: src/pddl_gui/pddl/validator.py:173
+msgid "Expected a domain section such as '(:requirements ...)'"
+msgstr "S'esperava una secció de domini com '(:requirements ...)'"
+
+#: src/pddl_gui/pddl/validator.py:177 src/pddl_gui/pddl/validator.py:220
+msgid "Empty section"
+msgstr "Secció buida"
+
+#: src/pddl_gui/pddl/validator.py:181 src/pddl_gui/pddl/validator.py:224
+#, python-brace-format
+msgid "Expected a section keyword, found '{section}'"
+msgstr "S'esperava una paraula clau de secció, s'ha trobat '{section}'"
+
+#: src/pddl_gui/pddl/validator.py:187 src/pddl_gui/pddl/validator.py:230
+#, python-brace-format
+msgid "Duplicate section '{section}'"
+msgstr "Secció duplicada '{section}'"
+
+#: src/pddl_gui/pddl/validator.py:193
+#, python-brace-format
+msgid "Unknown domain section '{section}'"
+msgstr "Secció de domini desconeguda '{section}'"
+
+#: src/pddl_gui/pddl/validator.py:210
+msgid "Problem header must look like '(problem <name>)'"
+msgstr "La capçalera del problema ha de tenir la forma '(problem <nom>)'"
+
+#: src/pddl_gui/pddl/validator.py:216
+msgid "Expected a problem section such as '(:init ...)'"
+msgstr "S'esperava una secció de problema com '(:init ...)'"
+
+#: src/pddl_gui/pddl/validator.py:236
+#, python-brace-format
+msgid "Unknown problem section '{section}'"
+msgstr "Secció de problema desconeguda '{section}'"
+
+#: src/pddl_gui/pddl/validator.py:240
+msgid "':domain' must be followed by a single domain name"
+msgstr "':domain' ha d'anar seguit d'un sol nom de domini"
+
+#: src/pddl_gui/pddl/validator.py:253
+msgid "Problem is missing '(:domain <name>)'"
+msgstr "Al problema li falta '(:domain <nom>)'"
+
+#: src/pddl_gui/pddl/validator.py:258
+#, python-brace-format
+msgid "Problem names domain '{problem_domain}' but the open domain is '{domain}'"
+msgstr "El problema indica el domini '{problem_domain}', però el domini obert és '{domain}'"
+
+#: src/pddl_gui/pddl/validator.py:269
+msgid "Requirement must look like ':strips'"
+msgstr "El requisit ha de tenir la forma ':strips'"
+
+#: src/pddl_gui/pddl/validator.py:275
+#, python-brace-format
+msgid "'{section}' is empty"
+msgstr "'{section}' és buit"
+
+#: src/pddl_gui/pddl/validator.py:281
+msgid "Expected a name here"
+msgstr "S'esperava un nom aquí"
+
+#: src/pddl_gui/pddl/validator.py:285 src/pddl_gui/pddl/validator.py:372
+msgid "Two '-' in a row"
+msgstr "Dos '-' seguits"
+
+#: src/pddl_gui/pddl/validator.py:289 src/pddl_gui/pddl/validator.py:376
+msgid "Expected a type name after '-'"
+msgstr "S'esperava un nom de tipus després de '-'"
+
+#: src/pddl_gui/pddl/validator.py:292 src/pddl_gui/pddl/validator.py:386
+msgid "Missing type name after '-'"
+msgstr "Falta el nom de tipus després de '-'"
+
+#: src/pddl_gui/pddl/validator.py:297
+msgid "Predicate declaration must be a list"
+msgstr "La declaració del predicat ha de ser una llista"
+
+#: src/pddl_gui/pddl/validator.py:301
+msgid "Predicate declaration must start with a predicate name"
+msgstr "La declaració del predicat ha de començar per un nom de predicat"
+
+#: src/pddl_gui/pddl/validator.py:305
+msgid "Predicate name must not start with ':'"
+msgstr "El nom del predicat no ha de començar per ':'"
+
+#: src/pddl_gui/pddl/validator.py:309
+msgid "Predicate arguments must be variables or type names"
+msgstr "Els arguments del predicat han de ser variables o noms de tipus"
+
+#: src/pddl_gui/pddl/validator.py:315
+#, python-brace-format
+msgid "'{label}' needs an action name"
+msgstr "'{label}' necessita un nom d'acció"
+
+#: src/pddl_gui/pddl/validator.py:323
+msgid "Expected an action keyword like ':parameters'"
+msgstr "S'esperava una paraula clau d'acció com ':parameters'"
+
+#: src/pddl_gui/pddl/validator.py:328
+#, python-brace-format
+msgid "Duplicate action keyword '{key}'"
+msgstr "Paraula clau d'acció duplicada '{key}'"
+
+#: src/pddl_gui/pddl/validator.py:331
+#, python-brace-format
+msgid "Unknown action keyword '{key}'"
+msgstr "Paraula clau d'acció desconeguda '{key}'"
+
+#: src/pddl_gui/pddl/validator.py:333
+#, python-brace-format
+msgid "'{key}' is missing its value"
+msgstr "A '{key}' li falta el valor"
+
+#: src/pddl_gui/pddl/validator.py:346
+#, python-brace-format
+msgid "Action '{name}' is missing '{required}'"
+msgstr "A l'acció '{name}' li falta '{required}'"
+
+#: src/pddl_gui/pddl/validator.py:354
+msgid "':parameters' must be a parenthesized list"
+msgstr "':parameters' ha de ser una llista entre parèntesis"
+
+#: src/pddl_gui/pddl/validator.py:367
+msgid "Parameters must be variables or type names"
+msgstr "Els paràmetres han de ser variables o noms de tipus"
+
+#: src/pddl_gui/pddl/validator.py:381
+#, python-brace-format
+msgid "Unexpected parameter token '{token}'"
+msgstr "Token de paràmetre inesperat '{token}'"
+
+#: src/pddl_gui/pddl/validator.py:391
+#, python-brace-format
+msgid "'{context}' must be a parenthesized expression"
+msgstr "'{context}' ha de ser una expressió entre parèntesis"
+
+#: src/pddl_gui/pddl/validator.py:396
+msgid "Empty expression '()'"
+msgstr "Expressió buida '()'"
+
+#: src/pddl_gui/pddl/validator.py:400
+msgid "Expression must start with a predicate or connective"
+msgstr "L'expressió ha de començar per un predicat o un connectiu"
+
+#: src/pddl_gui/pddl/validator.py:405
+#, python-brace-format
+msgid "Unexpected section keyword '{keyword}' inside an expression"
+msgstr "Paraula clau de secció inesperada '{keyword}' dins d'una expressió"
+
+#: src/pddl_gui/pddl/validator.py:426
+#, python-brace-format
+msgid "'{name}' needs a typed variable list"
+msgstr "'{name}' necessita una llista de variables amb tipus"
+
+#: src/pddl_gui/pddl/validator.py:452
+#, python-brace-format
+msgid "Argument of predicate '{predicate}' must be an object or variable, not a nested expression"
+msgstr "L'argument del predicat '{predicate}' ha de ser un objecte o una variable, no una expressió niada"
+
+#: src/pddl_gui/pddl/validator.py:459
+#, python-brace-format
+msgid "Unexpected section keyword '{keyword}'"
+msgstr "Paraula clau de secció inesperada '{keyword}'"
+
+#: src/pddl_gui/pddl/validator.py:469
+#, python-brace-format
+msgid "'{name}' expects {count} argument, found {actual}"
+msgid_plural "'{name}' expects {count} arguments, found {actual}"
+msgstr[0] "'{name}' espera {count} argument, però n'hi ha {actual}"
+msgstr[1] "'{name}' espera {count} arguments, però n'hi ha {actual}"
+msgstr[2] ""
+
+#: src/pddl_gui/pddl/validator.py:478
+msgid "Initial state entries must be parenthesized facts"
+msgstr "Les entrades de l'estat inicial han de ser fets entre parèntesis"
+
+#: src/pddl_gui/pddl/validator.py:481
+msgid "Empty initial state entry"
+msgstr "Entrada buida a l'estat inicial"
+
+#: src/pddl_gui/pddl/validator.py:489
+msgid "':goal' is missing its goal description"
+msgstr "A ':goal' li falta la descripció de l'objectiu"
+
+#: src/pddl_gui/pddl/validator.py:493
+msgid "':goal' should contain a single goal description"
+msgstr "':goal' ha de contenir una única descripció de l'objectiu"
+
+#: src/pddl_gui/pddl/validator.py:514
+#, python-brace-format
+msgid "Predicate '{name}' is not declared in the domain"
+msgstr "El predicat '{name}' no està declarat al domini"
+
+#: src/pddl_gui/pddl/validator.py:521
+#, python-brace-format
+msgid "Predicate '{name}' expects {expected} argument, found {actual}"
+msgid_plural "Predicate '{name}' expects {expected} arguments, found {actual}"
+msgstr[0] "El predicat '{name}' espera {expected} argument, però n'hi ha {actual}"
+msgstr[1] "El predicat '{name}' espera {expected} arguments, però n'hi ha {actual}"
+msgstr[2] ""
+

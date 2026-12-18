@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from ..i18n import _
 from .tokenizer import Token, TokenKind, tokenize
 
 
@@ -49,9 +50,9 @@ def parse(source: str) -> ParseResult:
             stack.append((ListExpr([], token.start, token.end), token))
         elif token.kind is TokenKind.RPAREN:
             if not stack:
-                result.issues.append(ParseIssue("Unmatched ')'", token.start, token.end))
+                result.issues.append(ParseIssue(_("Unmatched ')'"), token.start, token.end))
                 continue
-            node, _ = stack.pop()
+            node, _open = stack.pop()
             node.end = token.end
             if stack:
                 stack[-1][0].items.append(node)
@@ -64,8 +65,8 @@ def parse(source: str) -> ParseResult:
             else:
                 result.expressions.append(atom)
 
-    for _, open_token in stack:
-        result.issues.append(ParseIssue("Unclosed '(' opened here", open_token.start, open_token.end))
+    for _open, open_token in stack:
+        result.issues.append(ParseIssue(_("Unclosed '(' opened here"), open_token.start, open_token.end))
 
     return result
 
