@@ -47,7 +47,7 @@ class MainWindow(QMainWindow):
         self.planner = Planner(self)
         self.planner.finished.connect(self._on_planner_finished)
 
-        self.setWindowTitle("PDDL GUI")
+        self.setWindowTitle(f"PDDL GUI {__version__}")
         self.resize(1200, 800)
 
         self.tabs = QTabWidget()
