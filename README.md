@@ -9,6 +9,7 @@ Available in: [English](README.md) · [Español](README.es.md) · [Català](READ
 
 - Tabbed PDDL editor built on QScintilla with PDDL syntax highlighting
 - Matching-parenthesis highlighting, auto-closing `(`, and a paren-balance indicator
+- Section-tinted highlighting for predicates, functions, actions, objects, init and metric
 - Find and replace in the editor (`Ctrl+F` / `Ctrl+H`, with regular expressions,
   whole words, case sensitivity and wrap-around)
 - Syntax checking on save: structure, sections, actions, expressions, plus

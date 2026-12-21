@@ -11,6 +11,8 @@ Disponible en: [English](README.md) · [Español](README.es.md) · [Català](REA
 - Editor PDDL con pestañas basado en QScintilla y resaltado de sintaxis PDDL
 - Resaltado de paréntesis coincidentes, cierre automático de `(` e indicador de
   equilibrio de paréntesis
+- Resaltado con fondo tintado por sección para predicados, funciones, acciones,
+  objetos, init y metric
 - Buscar y reemplazar en el editor (`Ctrl+F` / `Ctrl+H`, con expresiones regulares,
   palabras completas, distinción de mayúsculas y búsqueda circular)
 - Comprobación de sintaxis al guardar: estructura, secciones, acciones, expresiones y

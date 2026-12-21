@@ -25,6 +25,7 @@ class Theme:
     error: str
     warning: str
     success: str
+    section_backgrounds: dict[str, str]
 
 
 LIGHT = Theme(
@@ -43,6 +44,14 @@ LIGHT = Theme(
     error="#d1242f",
     warning="#bf8700",
     success="#116329",
+    section_backgrounds={
+        ":predicates": "#eef4ff",
+        ":functions": "#eef9fb",
+        ":action": "#f3edff",
+        ":objects": "#eefbf1",
+        ":init": "#fff6e5",
+        ":metric": "#fdeef0",
+    },
 )
 
 DARK = Theme(
@@ -61,6 +70,14 @@ DARK = Theme(
     error="#ff6b6b",
     warning="#e3b341",
     success="#73c991",
+    section_backgrounds={
+        ":predicates": "#1c2b3a",
+        ":functions": "#1a2f33",
+        ":action": "#2a2238",
+        ":objects": "#1c3024",
+        ":init": "#332b1a",
+        ":metric": "#352227",
+    },
 )
 
 THEMES = {LIGHT.name: LIGHT, DARK.name: DARK}

@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+from typing import NamedTuple
+
 from PyQt6.QtGui import QColor, QFont
 from PyQt6.Qsci import QsciLexerCustom
 
+from .pddl.sections import TRACKED_SECTIONS, SectionToken, annotate_sections
 from .pddl.tokenizer import Token, TokenKind, tokenize
 from .theme import current_theme
 
@@ -18,17 +21,48 @@ NUMBER = 6
 OPERATOR = 7
 NAME = 8
 
-STYLE_INFO: dict[int, tuple[str, str, str, bool, bool]] = {
-    DEFAULT: ("Default", "#1f2328", "#dfe1e5", False, False),
-    COMMENT: ("Comment", "#6e7781", "#7a7f87", False, True),
-    KEYWORD: ("Keyword", "#0550ae", "#6daafc", True, False),
-    SECTION: ("Section", "#8250df", "#c792ea", True, False),
-    VARIABLE: ("Variable", "#953800", "#ffb86c", False, False),
-    TYPE: ("Type", "#116329", "#73c991", False, False),
-    NUMBER: ("Number", "#0550ae", "#6daafc", False, False),
-    OPERATOR: ("Operator", "#57606a", "#9da0a8", False, False),
-    NAME: ("Name", "#1f2328", "#dfe1e5", False, False),
+BASE_STYLE_COUNT = 9
+SECTION_INDEX = {section: index for index, section in enumerate(TRACKED_SECTIONS)}
+
+
+class StyleInfo(NamedTuple):
+    label: str
+    light: str
+    dark: str
+    bold: bool = False
+    italic: bool = False
+    section: str | None = None
+
+
+_BASE_STYLES: dict[int, StyleInfo] = {
+    DEFAULT: StyleInfo("Default", "#1f2328", "#dfe1e5"),
+    COMMENT: StyleInfo("Comment", "#5c6370", "#9aa0a8", italic=True),
+    KEYWORD: StyleInfo("Keyword", "#0550ae", "#6daafc", bold=True),
+    SECTION: StyleInfo("Section", "#8250df", "#c792ea", bold=True),
+    VARIABLE: StyleInfo("Variable", "#953800", "#ffb86c"),
+    TYPE: StyleInfo("Type", "#116329", "#73c991"),
+    NUMBER: StyleInfo("Number", "#0550ae", "#6daafc"),
+    OPERATOR: StyleInfo("Operator", "#57606a", "#9da0a8"),
+    NAME: StyleInfo("Name", "#1f2328", "#dfe1e5"),
 }
+
+
+def _build_style_info() -> dict[int, StyleInfo]:
+    styles = dict(_BASE_STYLES)
+    for section_index, section in enumerate(TRACKED_SECTIONS):
+        for base, info in _BASE_STYLES.items():
+            style = BASE_STYLE_COUNT * (section_index + 1) + base
+            styles[style] = info._replace(label=f"{section} {info.label}", section=section)
+    return styles
+
+
+STYLE_INFO: dict[int, StyleInfo] = _build_style_info()
+
+
+def _style_id(base: int, section: str | None) -> int:
+    if section in SECTION_INDEX:
+        return base + BASE_STYLE_COUNT * (SECTION_INDEX[section] + 1)
+    return base
 
 
 class PddlLexer(QsciLexerCustom):
@@ -37,13 +71,13 @@ class PddlLexer(QsciLexerCustom):
         font = QFont("Monospace", 11)
         font.setStyleHint(QFont.StyleHint.TypeWriter)
         self.setDefaultFont(font)
-        for style, (_, _light, _dark, bold, italic) in STYLE_INFO.items():
+        for style, info in STYLE_INFO.items():
             style_font = QFont(font)
-            style_font.setBold(bold)
-            style_font.setItalic(italic)
+            style_font.setBold(info.bold)
+            style_font.setItalic(info.italic)
             self.setFont(style_font, style)
         self._cached_text: str | None = None
-        self._cached_tokens: list[Token] = []
+        self._cached_tokens: list[SectionToken] = []
         self.apply_theme()
 
     def apply_theme(self) -> None:
@@ -51,20 +85,24 @@ class PddlLexer(QsciLexerCustom):
         background = QColor(theme.editor_background)
         self.setDefaultColor(QColor(theme.editor_foreground))
         self.setDefaultPaper(background)
-        for style, (_, light, dark, _bold, _italic) in STYLE_INFO.items():
-            self.setColor(QColor(dark if theme.dark else light), style)
-            self.setPaper(background, style)
+        for style, info in STYLE_INFO.items():
+            self.setColor(QColor(info.dark if theme.dark else info.light), style)
+            section_background = (
+                theme.section_backgrounds.get(info.section) if info.section else None
+            )
+            self.setPaper(QColor(section_background) if section_background else background, style)
 
     def language(self) -> str:
         return "PDDL"
 
     def description(self, style: int) -> str:
-        return STYLE_INFO.get(style, ("", "", "", False, False))[0]
+        info = STYLE_INFO.get(style)
+        return info.label if info else ""
 
-    def _tokens(self, text: str) -> list[Token]:
+    def _tokens(self, text: str) -> list[SectionToken]:
         if text != self._cached_text:
             self._cached_text = text
-            self._cached_tokens = tokenize(text)
+            self._cached_tokens = annotate_sections(tokenize(text))
         return self._cached_tokens
 
     @staticmethod
@@ -90,25 +128,29 @@ class PddlLexer(QsciLexerCustom):
         editor = self.editor()
         if editor is None:
             return
-        source = editor.text()
-        tokens = self._tokens(source)
+        tokens = self._tokens(editor.text())
         self.startStyling(start)
         position = start
         previous: TokenKind | None = None
-        for token in tokens:
+        current_section: str | None = None
+        for annotated in tokens:
+            token = annotated.token
             if token.end <= start:
                 if token.kind is not TokenKind.COMMENT:
                     previous = token.kind
+                current_section = annotated.section
                 continue
             if token.start >= end:
                 break
             token_start = max(token.start, start)
             token_end = min(token.end, end)
             if token_start > position:
-                self.setStyling(token_start - position, DEFAULT)
-            self.setStyling(token_end - token_start, self._style_for(token, previous))
+                self.setStyling(token_start - position, _style_id(DEFAULT, annotated.section))
+            base = self._style_for(token, previous)
+            self.setStyling(token_end - token_start, _style_id(base, annotated.section))
             position = token_end
             if token.kind is not TokenKind.COMMENT:
                 previous = token.kind
+            current_section = annotated.section
         if position < end:
-            self.setStyling(end - position, DEFAULT)
+            self.setStyling(end - position, _style_id(DEFAULT, current_section))

@@ -23,6 +23,7 @@ class PddlEditor(QsciScintilla):
         self.is_modified = False
 
         self.setUtf8(True)
+        self.SendScintilla(QsciScintilla.SCI_SETSTYLEBITS, 8)
         self.setMarginType(0, QsciScintilla.MarginType.NumberMargin)
         self.setMarginWidth(0, "0000")
         self.setMarginType(1, QsciScintilla.MarginType.SymbolMargin)
