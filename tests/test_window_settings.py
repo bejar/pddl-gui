@@ -4,6 +4,7 @@ import pytest
 from PyQt6.QtCore import QSettings
 
 from pddl_gui.main_window import MainWindow
+from pddl_gui.theme import apply_theme
 
 
 @pytest.fixture
@@ -125,3 +126,22 @@ def test_untitled_tabs_are_not_restored(qt_app, isolated_settings):
     restored = MainWindow()
     assert restored.tabs.count() == 0
     restored.close()
+
+
+def test_theme_persists_between_sessions(qt_app, isolated_settings):
+    window = MainWindow()
+    assert window.settings.theme == "light"
+    assert window.theme_actions["light"].isChecked()
+
+    window._set_theme("dark")
+    assert window.settings.theme == "dark"
+    assert window.theme_actions["dark"].isChecked()
+    window._new_file()
+    assert window.tabs.widget(0).lexer().paper(0).name() == "#1e1f22"
+    window.close()
+
+    restored = MainWindow()
+    assert restored.settings.theme == "dark"
+    assert restored.theme_actions["dark"].isChecked()
+    restored.close()
+    apply_theme(qt_app, "light")

@@ -51,6 +51,19 @@ class Settings:
         self._settings.sync()
 
     @property
+    def theme(self) -> str:
+        """Saved UI theme: 'light' or 'dark'."""
+        value = str(self._settings.value("ui/theme", "light") or "light")
+        return value if value in ("light", "dark") else "light"
+
+    @theme.setter
+    def theme(self, value: str) -> None:
+        if value not in ("light", "dark"):
+            value = "light"
+        self._settings.setValue("ui/theme", value)
+        self._settings.sync()
+
+    @property
     def last_directory(self) -> str:
         """Directory of the last file opened or saved."""
         return str(self._settings.value("files/last_directory", "") or "")

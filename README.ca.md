@@ -23,6 +23,7 @@ Disponible en: [English](README.md) · [Español](README.es.md) · [Català](REA
 - Entrades de menú per configurar el camí de cada planificador, canviar entre ells i
   desar la sortida del planificador (Markdown, text o JSON)
 - Interfície en anglès, espanyol i català (Visualitza → Idioma)
+- Temes clar i fosc (Visualitza → Tema), recordats entre sessions
 - Recorda la geometria de la finestra i l'últim directori usat entre sessions
 - Restaura les pestanyes obertes de la sessió anterior
 
@@ -139,6 +140,7 @@ src/pddl_gui/
 ├─ planner.py             executor de FF / Metric-FF basat en QProcess
 ├─ output_panel.py        sortida sense format/amb format + desa
 ├─ settings.py            QSettings (camins dels planificadors, planificador actiu, idioma, estat de la finestra, sessió, temps d'espera)
+├─ theme.py               temes de color clar/fosc
 ├─ locale/                catàlegs gettext (pddl_gui.pot, es/, ca/)
 └─ pddl/                  tokenitzador, analitzador, validador i analitzador de sortida de FF sense Qt
 babel.cfg                 configuració d'extracció de gettext

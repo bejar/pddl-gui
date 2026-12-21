@@ -19,6 +19,7 @@ Available in: [English](README.md) · [Español](README.es.md) · [Català](READ
 - Menu entries to configure each planner's path, switch between them, and save the
   planner output (Markdown, text or JSON)
 - English, Spanish and Catalan interface (View → Language)
+- Light and dark themes (View → Theme), remembered between sessions
 - Remembers the window geometry and the last used directory between sessions
 - Restores the open tabs from the previous session
 
@@ -132,6 +133,7 @@ src/pddl_gui/
 ├─ planner.py             QProcess-based FF / Metric-FF runner
 ├─ output_panel.py        raw/formatted output + save
 ├─ settings.py            QSettings (planner paths, active planner, language, window state, session, timeout)
+├─ theme.py               light/dark color themes
 ├─ locale/                gettext catalogs (pddl_gui.pot, es/, ca/)
 └─ pddl/                  Qt-free tokenizer, parser, validator, FF output parser
 babel.cfg                 gettext extraction mapping

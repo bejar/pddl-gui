@@ -6,6 +6,7 @@ from PyQt6.QtGui import QColor, QFont
 from PyQt6.Qsci import QsciLexerCustom
 
 from .pddl.tokenizer import Token, TokenKind, tokenize
+from .theme import current_theme
 
 DEFAULT = 0
 COMMENT = 1
@@ -17,42 +18,48 @@ NUMBER = 6
 OPERATOR = 7
 NAME = 8
 
-STYLE_INFO: dict[int, tuple[str, str, bool, bool]] = {
-    DEFAULT: ("Default", "#1f2328", False, False),
-    COMMENT: ("Comment", "#6e7781", False, True),
-    KEYWORD: ("Keyword", "#0550ae", True, False),
-    SECTION: ("Section", "#8250df", True, False),
-    VARIABLE: ("Variable", "#953800", False, False),
-    TYPE: ("Type", "#116329", False, False),
-    NUMBER: ("Number", "#0550ae", False, False),
-    OPERATOR: ("Operator", "#57606a", False, False),
-    NAME: ("Name", "#1f2328", False, False),
+STYLE_INFO: dict[int, tuple[str, str, str, bool, bool]] = {
+    DEFAULT: ("Default", "#1f2328", "#dfe1e5", False, False),
+    COMMENT: ("Comment", "#6e7781", "#7a7f87", False, True),
+    KEYWORD: ("Keyword", "#0550ae", "#6daafc", True, False),
+    SECTION: ("Section", "#8250df", "#c792ea", True, False),
+    VARIABLE: ("Variable", "#953800", "#ffb86c", False, False),
+    TYPE: ("Type", "#116329", "#73c991", False, False),
+    NUMBER: ("Number", "#0550ae", "#6daafc", False, False),
+    OPERATOR: ("Operator", "#57606a", "#9da0a8", False, False),
+    NAME: ("Name", "#1f2328", "#dfe1e5", False, False),
 }
 
 
 class PddlLexer(QsciLexerCustom):
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setDefaultColor(QColor("#1f2328"))
-        self.setDefaultPaper(QColor("#ffffff"))
         font = QFont("Monospace", 11)
         font.setStyleHint(QFont.StyleHint.TypeWriter)
         self.setDefaultFont(font)
-        for style, (_, color, bold, italic) in STYLE_INFO.items():
-            self.setColor(QColor(color), style)
-            self.setPaper(QColor("#ffffff"), style)
+        for style, (_, _light, _dark, bold, italic) in STYLE_INFO.items():
             style_font = QFont(font)
             style_font.setBold(bold)
             style_font.setItalic(italic)
             self.setFont(style_font, style)
         self._cached_text: str | None = None
         self._cached_tokens: list[Token] = []
+        self.apply_theme()
+
+    def apply_theme(self) -> None:
+        theme = current_theme()
+        background = QColor(theme.editor_background)
+        self.setDefaultColor(QColor(theme.editor_foreground))
+        self.setDefaultPaper(background)
+        for style, (_, light, dark, _bold, _italic) in STYLE_INFO.items():
+            self.setColor(QColor(dark if theme.dark else light), style)
+            self.setPaper(background, style)
 
     def language(self) -> str:
         return "PDDL"
 
     def description(self, style: int) -> str:
-        return STYLE_INFO.get(style, ("", "", False, False))[0]
+        return STYLE_INFO.get(style, ("", "", "", False, False))[0]
 
     def _tokens(self, text: str) -> list[Token]:
         if text != self._cached_text:

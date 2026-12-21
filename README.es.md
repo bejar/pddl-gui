@@ -23,6 +23,7 @@ Disponible en: [English](README.md) · [Español](README.es.md) · [Català](REA
 - Entradas de menú para configurar la ruta de cada planificador, cambiar entre ellos y
   guardar la salida del planificador (Markdown, texto o JSON)
 - Interfaz en inglés, español y catalán (Ver → Idioma)
+- Temas claro y oscuro (Ver → Tema), recordados entre sesiones
 - Recuerda la geometría de la ventana y el último directorio usado entre sesiones
 - Restaura las pestañas abiertas de la sesión anterior
 
@@ -139,6 +140,7 @@ src/pddl_gui/
 ├─ planner.py             ejecutor de FF / Metric-FF basado en QProcess
 ├─ output_panel.py        salida sin formato/con formato + guardado
 ├─ settings.py            QSettings (rutas de planificadores, planificador activo, idioma, estado de la ventana, sesión, tiempo de espera)
+├─ theme.py               temas de color claro/oscuro
 ├─ locale/                catálogos gettext (pddl_gui.pot, es/, ca/)
 └─ pddl/                  tokenizador, analizador, validador y analizador de salida de FF sin Qt
 babel.cfg                 configuración de extracción de gettext

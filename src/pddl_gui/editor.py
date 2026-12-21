@@ -8,6 +8,7 @@ from PyQt6.Qsci import QsciScintilla
 from .lexer import PddlLexer
 from .pddl.tokenizer import TokenKind, tokenize
 from .pddl.validator import Diagnostic
+from .theme import current_theme
 
 ERROR_MARKER = 1
 WARNING_MARKER = 2
@@ -28,33 +29,44 @@ class PddlEditor(QsciScintilla):
         self.setMarginWidth(1, 16)
         self.setMarginSensitivity(1, False)
         self.setBraceMatching(QsciScintilla.BraceMatch.SloppyBraceMatch)
-        self.setMatchedBraceForegroundColor(QColor("#0550ae"))
-        self.setMatchedBraceBackgroundColor(QColor("#ddf4ff"))
-        self.setUnmatchedBraceForegroundColor(QColor("#d1242f"))
         self.setIndentationsUseTabs(False)
         self.setTabWidth(2)
         self.setIndentationGuides(True)
         self.setAutoIndent(True)
         self.setBackspaceUnindents(True)
         self.setCaretLineVisible(True)
-        self.setCaretLineBackgroundColor(QColor("#f6f8fa"))
-        self.setMarginsBackgroundColor(QColor("#f6f8fa"))
-        self.setMarginsForegroundColor(QColor("#57606a"))
 
         self._lexer = PddlLexer(self)
         self.setLexer(self._lexer)
 
         self.markerDefine(QsciScintilla.MarkerSymbol.Circle, ERROR_MARKER)
-        self.setMarkerBackgroundColor(QColor("#d1242f"), ERROR_MARKER)
         self.markerDefine(QsciScintilla.MarkerSymbol.Circle, WARNING_MARKER)
-        self.setMarkerBackgroundColor(QColor("#bf8700"), WARNING_MARKER)
 
         self.indicatorDefine(QsciScintilla.IndicatorStyle.SquiggleIndicator, ERROR_INDICATOR)
-        self.setIndicatorForegroundColor(QColor("#d1242f"), ERROR_INDICATOR)
         self.indicatorDefine(QsciScintilla.IndicatorStyle.SquiggleIndicator, WARNING_INDICATOR)
-        self.setIndicatorForegroundColor(QColor("#bf8700"), WARNING_INDICATOR)
 
         self.textChanged.connect(self._on_text_changed)
+        self.apply_theme()
+
+    def apply_theme(self) -> None:
+        theme = current_theme()
+        self.setPaper(QColor(theme.editor_background))
+        self.setColor(QColor(theme.editor_foreground))
+        self.setCaretForegroundColor(QColor(theme.editor_foreground))
+        self.setCaretLineBackgroundColor(QColor(theme.caret_line))
+        self.setMarginsBackgroundColor(QColor(theme.margin_background))
+        self.setMarginsForegroundColor(QColor(theme.margin_foreground))
+        self.setSelectionBackgroundColor(QColor(theme.selection_background))
+        self.setSelectionForegroundColor(QColor(theme.selection_foreground))
+        self.setMatchedBraceForegroundColor(QColor(theme.match_brace_foreground))
+        self.setMatchedBraceBackgroundColor(QColor(theme.match_brace_background))
+        self.setUnmatchedBraceForegroundColor(QColor(theme.unmatched_brace_foreground))
+        self.setMarkerBackgroundColor(QColor(theme.error), ERROR_MARKER)
+        self.setMarkerBackgroundColor(QColor(theme.warning), WARNING_MARKER)
+        self.setIndicatorForegroundColor(QColor(theme.error), ERROR_INDICATOR)
+        self.setIndicatorForegroundColor(QColor(theme.warning), WARNING_INDICATOR)
+        self._lexer.apply_theme()
+        self.recolor()
 
     def _on_text_changed(self) -> None:
         self.is_modified = True

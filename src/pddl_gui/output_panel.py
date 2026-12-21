@@ -24,6 +24,7 @@ from PyQt6.QtWidgets import (
 from .i18n import _, ngettext
 from .pddl.ff_output import PlanResult, parse_ff_output
 from .planner import PlannerRun
+from .theme import current_theme
 
 
 class OutputPanel(QWidget):
@@ -92,11 +93,12 @@ class OutputPanel(QWidget):
     def _populate_formatted(self, run: PlannerRun) -> None:
         plan = self._plan
         assert plan is not None
+        theme = current_theme()
 
         if run.timed_out:
-            status, color = _("Planner timed out."), "#bf8700"
+            status, color = _("Planner timed out."), theme.warning
         elif run.error:
-            status, color = run.error, "#d1242f"
+            status, color = run.error, theme.error
         elif plan.solved:
             status = ngettext(
                 "Plan found: {count} step.",
@@ -105,9 +107,9 @@ class OutputPanel(QWidget):
             ).format(count=len(plan.steps))
             if plan.time_spent is not None:
                 status += " " + _("Time spent: {time} s.").format(time=f"{plan.time_spent:g}")
-            color = "#116329"
+            color = theme.success
         else:
-            status, color = _("No plan found."), "#d1242f"
+            status, color = _("No plan found."), theme.error
 
         self.status_label.setText(status)
         self.status_label.setStyleSheet(f"color: {color}; font-weight: bold;")
@@ -124,6 +126,10 @@ class OutputPanel(QWidget):
             self.messages_view.clear()
 
         self.tabs.setCurrentIndex(1 if plan.solved else 0)
+
+    def apply_theme(self) -> None:
+        if self._run is not None and self._plan is not None:
+            self._populate_formatted(self._run)
 
     def save_output(self, parent=None) -> bool:
         parent = parent or self

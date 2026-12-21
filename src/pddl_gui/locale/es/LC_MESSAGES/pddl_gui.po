@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-21 06:56+0100\n"
+"POT-Creation-Date: 2026-12-21 07:26+0100\n"
 "PO-Revision-Date: 2026-12-18 09:05+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -97,397 +97,409 @@ msgstr "Introduzca algo que buscar."
 msgid "Match found."
 msgstr "Coincidencia encontrada."
 
-#: src/pddl_gui/main_window.py:74
+#: src/pddl_gui/main_window.py:77
 msgid "&New"
 msgstr "&Nuevo"
 
-#: src/pddl_gui/main_window.py:78
+#: src/pddl_gui/main_window.py:81
 msgid "&Open…"
 msgstr "&Abrir…"
 
-#: src/pddl_gui/main_window.py:82
+#: src/pddl_gui/main_window.py:85
 msgid "&Save"
 msgstr "&Guardar"
 
-#: src/pddl_gui/main_window.py:86
+#: src/pddl_gui/main_window.py:89
 msgid "Save &As…"
 msgstr "Guardar &como…"
 
-#: src/pddl_gui/main_window.py:90
+#: src/pddl_gui/main_window.py:93
 msgid "&Close Tab"
 msgstr "&Cerrar pestaña"
 
-#: src/pddl_gui/main_window.py:94
+#: src/pddl_gui/main_window.py:97
 msgid "&Quit"
 msgstr "&Salir"
 
-#: src/pddl_gui/main_window.py:98
+#: src/pddl_gui/main_window.py:101
 msgid "Configure &FF Planner Path…"
 msgstr "Configurar la ruta del planificador &FF…"
 
-#: src/pddl_gui/main_window.py:101
+#: src/pddl_gui/main_window.py:104
 msgid "Configure &Metric-FF Planner Path…"
 msgstr "Configurar la ruta del planificador &Metric-FF…"
 
-#: src/pddl_gui/main_window.py:125
+#: src/pddl_gui/main_window.py:128
 msgid "&Run Planner"
 msgstr "&Ejecutar el planificador"
 
-#: src/pddl_gui/main_window.py:129
+#: src/pddl_gui/main_window.py:132
 msgid "Save Planner &Output…"
 msgstr "Guardar la &salida del planificador…"
 
-#: src/pddl_gui/main_window.py:134
+#: src/pddl_gui/main_window.py:137
 msgid "&Find…"
 msgstr "&Buscar…"
 
-#: src/pddl_gui/main_window.py:138
+#: src/pddl_gui/main_window.py:141
 msgid "R&eplace…"
 msgstr "R&eemplazar…"
 
-#: src/pddl_gui/main_window.py:142
+#: src/pddl_gui/main_window.py:145
 msgid "Find &Next"
 msgstr "Buscar &siguiente"
 
-#: src/pddl_gui/main_window.py:146
+#: src/pddl_gui/main_window.py:149
 msgid "Find Pre&vious"
 msgstr "Buscar &anterior"
 
-#: src/pddl_gui/main_window.py:150
+#: src/pddl_gui/main_window.py:153
 msgid "&About"
 msgstr "&Acerca de"
 
-#: src/pddl_gui/main_window.py:157
+#: src/pddl_gui/main_window.py:160
 msgid "System default"
 msgstr "Predeterminado del sistema"
 
-#: src/pddl_gui/main_window.py:177
+#: src/pddl_gui/main_window.py:180
+msgid "&Light"
+msgstr "&Claro"
+
+#: src/pddl_gui/main_window.py:180
+msgid "&Dark"
+msgstr "&Oscuro"
+
+#: src/pddl_gui/main_window.py:195
 msgid "&File"
 msgstr "&Archivo"
 
-#: src/pddl_gui/main_window.py:187
+#: src/pddl_gui/main_window.py:205
 msgid "&Planner"
 msgstr "&Planificador"
 
-#: src/pddl_gui/main_window.py:190
+#: src/pddl_gui/main_window.py:208
 msgid "&Use Planner"
 msgstr "&Usar planificador"
 
-#: src/pddl_gui/main_window.py:197
+#: src/pddl_gui/main_window.py:215
 msgid "&Edit"
 msgstr "&Edición"
 
-#: src/pddl_gui/main_window.py:199
+#: src/pddl_gui/main_window.py:217
 msgid "&Undo"
 msgstr "&Deshacer"
 
-#: src/pddl_gui/main_window.py:200
+#: src/pddl_gui/main_window.py:218
 msgid "&Redo"
 msgstr "&Rehacer"
 
-#: src/pddl_gui/main_window.py:201
+#: src/pddl_gui/main_window.py:219
 msgid "Cu&t"
 msgstr "Cor&tar"
 
-#: src/pddl_gui/main_window.py:202
+#: src/pddl_gui/main_window.py:220
 msgid "&Copy"
 msgstr "&Copiar"
 
-#: src/pddl_gui/main_window.py:203
+#: src/pddl_gui/main_window.py:221
 msgid "&Paste"
 msgstr "&Pegar"
 
-#: src/pddl_gui/main_window.py:204
+#: src/pddl_gui/main_window.py:222
 msgid "Select &All"
 msgstr "Seleccionar &todo"
 
-#: src/pddl_gui/main_window.py:217
+#: src/pddl_gui/main_window.py:235
 msgid "&View"
 msgstr "&Ver"
 
-#: src/pddl_gui/main_window.py:221
+#: src/pddl_gui/main_window.py:239
+msgid "&Theme"
+msgstr "&Tema"
+
+#: src/pddl_gui/main_window.py:242
 msgid "&Language"
 msgstr "&Idioma"
 
-#: src/pddl_gui/main_window.py:225
+#: src/pddl_gui/main_window.py:246
 msgid "&Help"
 msgstr "&Ayuda"
 
-#: src/pddl_gui/main_window.py:231
+#: src/pddl_gui/main_window.py:252
 msgid "Planner Output"
 msgstr "Salida del planificador"
 
-#: src/pddl_gui/main_window.py:238
+#: src/pddl_gui/main_window.py:259
 msgid "Diagnostics"
 msgstr "Diagnósticos"
 
-#: src/pddl_gui/main_window.py:259
+#: src/pddl_gui/main_window.py:280
 #, python-brace-format
 msgid "{planner}: not configured"
 msgstr "{planner}: no configurado"
 
-#: src/pddl_gui/main_window.py:264
+#: src/pddl_gui/main_window.py:285
 msgid "PDDL files (*.pddl *.PDDL);;All files (*)"
 msgstr "Archivos PDDL (*.pddl *.PDDL);;Todos los archivos (*)"
 
-#: src/pddl_gui/main_window.py:316
+#: src/pddl_gui/main_window.py:337
 msgid "Open PDDL file"
 msgstr "Abrir archivo PDDL"
 
-#: src/pddl_gui/main_window.py:335
+#: src/pddl_gui/main_window.py:356
 msgid "Open failed"
 msgstr "Error al abrir"
 
-#: src/pddl_gui/main_window.py:366
+#: src/pddl_gui/main_window.py:387
 #, python-brace-format
 msgid "Could not reopen {count} file from the last session."
 msgid_plural "Could not reopen {count} files from the last session."
 msgstr[0] "No se pudo reabrir {count} archivo de la sesión anterior."
 msgstr[1] "No se pudieron reabrir {count} archivos de la sesión anterior."
 
-#: src/pddl_gui/main_window.py:382 src/pddl_gui/main_window.py:699
+#: src/pddl_gui/main_window.py:403 src/pddl_gui/main_window.py:746
 msgid "Unsaved changes"
 msgstr "Cambios sin guardar"
 
-#: src/pddl_gui/main_window.py:383
+#: src/pddl_gui/main_window.py:404
 #, python-brace-format
 msgid "Save changes to {name}?"
 msgstr "¿Guardar los cambios en {name}?"
 
-#: src/pddl_gui/main_window.py:417
+#: src/pddl_gui/main_window.py:438
 msgid "parentheses balanced"
 msgstr "paréntesis equilibrados"
 
-#: src/pddl_gui/main_window.py:419
+#: src/pddl_gui/main_window.py:440
 #, python-brace-format
 msgid "{count} unclosed '('"
 msgstr "{count} '(' sin cerrar"
 
-#: src/pddl_gui/main_window.py:421
+#: src/pddl_gui/main_window.py:442
 #, python-brace-format
 msgid "{count} unmatched ')'"
 msgstr "{count} ')' sin pareja"
 
-#: src/pddl_gui/main_window.py:422
+#: src/pddl_gui/main_window.py:443
 #, python-brace-format
 msgid "Ln {line}, Col {column}"
 msgstr "Lín. {line}, Col. {column}"
 
-#: src/pddl_gui/main_window.py:487
+#: src/pddl_gui/main_window.py:509
 #, python-brace-format
 msgid "{count} error found in {file}."
 msgid_plural "{count} errors found in {file}."
 msgstr[0] "Se ha encontrado {count} error en {file}."
 msgstr[1] "Se han encontrado {count} errores en {file}."
 
-#: src/pddl_gui/main_window.py:493
+#: src/pddl_gui/main_window.py:515
 msgid "Syntax check failed"
 msgstr "Error de sintaxis"
 
-#: src/pddl_gui/main_window.py:494
+#: src/pddl_gui/main_window.py:516
 msgid "The file has not been saved yet."
 msgstr "El archivo aún no se ha guardado."
 
-#: src/pddl_gui/main_window.py:497
+#: src/pddl_gui/main_window.py:519
 msgid "Save anyway"
 msgstr "Guardar de todos modos"
 
-#: src/pddl_gui/main_window.py:498 src/pddl_gui/main_window.py:615
+#: src/pddl_gui/main_window.py:520 src/pddl_gui/main_window.py:662
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: src/pddl_gui/main_window.py:517
+#: src/pddl_gui/main_window.py:539
 msgid "Save PDDL file"
 msgstr "Guardar archivo PDDL"
 
-#: src/pddl_gui/main_window.py:529 src/pddl_gui/output_panel.py:163
+#: src/pddl_gui/main_window.py:551 src/pddl_gui/output_panel.py:169
 msgid "Save failed"
 msgstr "Error al guardar"
 
-#: src/pddl_gui/main_window.py:537
+#: src/pddl_gui/main_window.py:559
 #, python-brace-format
 msgid "Saved {path}"
 msgstr "Guardado: {path}"
 
-#: src/pddl_gui/main_window.py:550
+#: src/pddl_gui/main_window.py:572
 #, python-brace-format
 msgid "Using the {planner} planner"
 msgstr "Usando el planificador {planner}"
 
-#: src/pddl_gui/main_window.py:559
+#: src/pddl_gui/main_window.py:581
 #, python-brace-format
 msgid "Select the {planner} planner executable"
 msgstr "Seleccionar el ejecutable del planificador {planner}"
 
-#: src/pddl_gui/main_window.py:561
+#: src/pddl_gui/main_window.py:583
 msgid "All files (*);;Executables (*.exe)"
 msgstr "Todos los archivos (*);;Ejecutables (*.exe)"
 
-#: src/pddl_gui/main_window.py:568
+#: src/pddl_gui/main_window.py:590
 #, python-brace-format
 msgid "{planner} planner path set to {path}"
 msgstr "Ruta del planificador {planner} establecida en {path}"
 
-#: src/pddl_gui/main_window.py:577
+#: src/pddl_gui/main_window.py:599
 msgid "Language change"
 msgstr "Cambio de idioma"
 
-#: src/pddl_gui/main_window.py:578
+#: src/pddl_gui/main_window.py:600
 msgid "The language will change after restarting PDDL GUI."
 msgstr "El idioma cambiará al reiniciar PDDL GUI."
 
-#: src/pddl_gui/main_window.py:581
+#: src/pddl_gui/main_window.py:603
 msgid "Restart now"
 msgstr "Reiniciar ahora"
 
-#: src/pddl_gui/main_window.py:582
+#: src/pddl_gui/main_window.py:604
 msgid "Later"
 msgstr "Más tarde"
 
-#: src/pddl_gui/main_window.py:590
+#: src/pddl_gui/main_window.py:637
 msgid "Planner running"
 msgstr "Planificador en ejecución"
 
-#: src/pddl_gui/main_window.py:590
+#: src/pddl_gui/main_window.py:637
 msgid "The planner is already running."
 msgstr "El planificador ya se está ejecutando."
 
-#: src/pddl_gui/main_window.py:598
+#: src/pddl_gui/main_window.py:645
 msgid "Cannot run the planner"
 msgstr "No se puede ejecutar el planificador"
 
-#: src/pddl_gui/main_window.py:599
+#: src/pddl_gui/main_window.py:646
 msgid "Open a PDDL domain file and a PDDL problem file first."
 msgstr "Abra primero un archivo de dominio PDDL y uno de problema PDDL."
 
-#: src/pddl_gui/main_window.py:608
+#: src/pddl_gui/main_window.py:655
 #, python-brace-format
 msgid "{planner} planner not configured"
 msgstr "Planificador {planner} sin configurar"
 
-#: src/pddl_gui/main_window.py:609
+#: src/pddl_gui/main_window.py:656
 #, python-brace-format
 msgid "The path to the {planner} planner is not configured. Configure it now?"
 msgstr "La ruta del planificador {planner} no está configurada. ¿Configurarla ahora?"
 
-#: src/pddl_gui/main_window.py:614
+#: src/pddl_gui/main_window.py:661
 msgid "Configure…"
 msgstr "Configurar…"
 
-#: src/pddl_gui/main_window.py:623
+#: src/pddl_gui/main_window.py:670
 #, python-brace-format
 msgid "Running {planner} planner…"
 msgstr "Ejecutando el planificador {planner}…"
 
-#: src/pddl_gui/main_window.py:644
+#: src/pddl_gui/main_window.py:691
 #, python-brace-format
 msgid "{planner}: plan found ({count} step)"
 msgid_plural "{planner}: plan found ({count} steps)"
 msgstr[0] "{planner}: plan encontrado ({count} paso)"
 msgstr[1] "{planner}: plan encontrado ({count} pasos)"
 
-#: src/pddl_gui/main_window.py:651
+#: src/pddl_gui/main_window.py:698
 #, python-brace-format
 msgid "{planner}: no plan found."
 msgstr "{planner}: no se encontró ningún plan."
 
-#: src/pddl_gui/main_window.py:683
+#: src/pddl_gui/main_window.py:730
 msgid "About PDDL GUI"
 msgstr "Acerca de PDDL GUI"
 
-#: src/pddl_gui/main_window.py:685
+#: src/pddl_gui/main_window.py:732
 msgid "Edit PDDL domain and problem files, validate them, and run the FF or Metric-FF planner."
 msgstr "Edite archivos de dominio y problema PDDL, valídelos y ejecute el planificador FF o Metric-FF."
 
-#: src/pddl_gui/main_window.py:687
+#: src/pddl_gui/main_window.py:734
 msgid "Built with PyQt6 and QScintilla."
 msgstr "Creado con PyQt6 y QScintilla."
 
-#: src/pddl_gui/main_window.py:701
+#: src/pddl_gui/main_window.py:748
 #, python-brace-format
 msgid "{count} file has unsaved changes. Quit anyway?"
 msgid_plural "{count} files have unsaved changes. Quit anyway?"
 msgstr[0] "{count} archivo tiene cambios sin guardar. ¿Salir de todos modos?"
 msgstr[1] "{count} archivos tienen cambios sin guardar. ¿Salir de todos modos?"
 
-#: src/pddl_gui/output_panel.py:39 src/pddl_gui/pddl/ff_output.py:56
+#: src/pddl_gui/output_panel.py:40 src/pddl_gui/pddl/ff_output.py:56
 msgid "Planner output"
 msgstr "Salida del planificador"
 
-#: src/pddl_gui/output_panel.py:42
+#: src/pddl_gui/output_panel.py:43
 msgid "Save Output…"
 msgstr "Guardar salida…"
 
-#: src/pddl_gui/output_panel.py:52
+#: src/pddl_gui/output_panel.py:53
 msgid "Raw"
 msgstr "Sin formato"
 
-#: src/pddl_gui/output_panel.py:57
+#: src/pddl_gui/output_panel.py:58
 msgid "Run the planner to see output."
 msgstr "Ejecute el planificador para ver la salida."
 
-#: src/pddl_gui/output_panel.py:62 src/pddl_gui/pddl/ff_output.py:68
+#: src/pddl_gui/output_panel.py:63 src/pddl_gui/pddl/ff_output.py:68
 msgid "Step"
 msgstr "Paso"
 
-#: src/pddl_gui/output_panel.py:62 src/pddl_gui/pddl/ff_output.py:68
+#: src/pddl_gui/output_panel.py:63 src/pddl_gui/pddl/ff_output.py:68
 msgid "Action"
 msgstr "Acción"
 
-#: src/pddl_gui/output_panel.py:62 src/pddl_gui/pddl/ff_output.py:68
+#: src/pddl_gui/output_panel.py:63 src/pddl_gui/pddl/ff_output.py:68
 msgid "Arguments"
 msgstr "Argumentos"
 
-#: src/pddl_gui/output_panel.py:73
+#: src/pddl_gui/output_panel.py:74
 msgid "Planner messages"
 msgstr "Mensajes del planificador"
 
-#: src/pddl_gui/output_panel.py:76
+#: src/pddl_gui/output_panel.py:77
 msgid "Formatted"
 msgstr "Con formato"
 
-#: src/pddl_gui/output_panel.py:84
+#: src/pddl_gui/output_panel.py:85
 #, python-brace-format
 msgid "{planner} planner output"
 msgstr "Salida del planificador {planner}"
 
-#: src/pddl_gui/output_panel.py:97
+#: src/pddl_gui/output_panel.py:99
 msgid "Planner timed out."
 msgstr "El planificador agotó el tiempo de espera."
 
-#: src/pddl_gui/output_panel.py:102
+#: src/pddl_gui/output_panel.py:104
 #, python-brace-format
 msgid "Plan found: {count} step."
 msgid_plural "Plan found: {count} steps."
 msgstr[0] "Plan encontrado: {count} paso."
 msgstr[1] "Plan encontrado: {count} pasos."
 
-#: src/pddl_gui/output_panel.py:107
+#: src/pddl_gui/output_panel.py:109
 #, python-brace-format
 msgid "Time spent: {time} s."
 msgstr "Tiempo empleado: {time} s."
 
-#: src/pddl_gui/output_panel.py:110
+#: src/pddl_gui/output_panel.py:112
 msgid "No plan found."
 msgstr "No se encontró ningún plan."
 
-#: src/pddl_gui/output_panel.py:132 src/pddl_gui/output_panel.py:141
+#: src/pddl_gui/output_panel.py:138 src/pddl_gui/output_panel.py:147
 msgid "Save planner output"
 msgstr "Guardar salida del planificador"
 
-#: src/pddl_gui/output_panel.py:132
+#: src/pddl_gui/output_panel.py:138
 msgid "Run the planner first."
 msgstr "Ejecute primero el planificador."
 
-#: src/pddl_gui/output_panel.py:136
+#: src/pddl_gui/output_panel.py:142
 msgid "Markdown (*.md)"
 msgstr "Markdown (*.md)"
 
-#: src/pddl_gui/output_panel.py:137
+#: src/pddl_gui/output_panel.py:143
 msgid "Text (*.txt)"
 msgstr "Texto (*.txt)"
 
-#: src/pddl_gui/output_panel.py:138
+#: src/pddl_gui/output_panel.py:144
 msgid "JSON (*.json)"
 msgstr "JSON (*.json)"
 

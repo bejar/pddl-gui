@@ -9,6 +9,7 @@ from pathlib import Path
 from PyQt6.QtCore import QProcess, Qt
 from PyQt6.QtGui import QAction, QActionGroup, QColor, QKeySequence
 from PyQt6.QtWidgets import (
+    QApplication,
     QDockWidget,
     QFileDialog,
     QLabel,
@@ -37,6 +38,7 @@ from .settings import (
     PLANNER_METRIC_FF,
     Settings,
 )
+from .theme import apply_theme, current_theme
 
 LANGUAGE_SYSTEM = "system"
 
@@ -45,6 +47,7 @@ class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
         self.settings = Settings()
+        self.theme = apply_theme(QApplication.instance(), self.settings.theme)
         self.planner = Planner(self)
         self.planner.finished.connect(self._on_planner_finished)
 
@@ -171,6 +174,21 @@ class MainWindow(QMainWindow):
         )
         active_language_action.setChecked(True)
 
+        self.theme_group = QActionGroup(self)
+        self.theme_group.setExclusive(True)
+        self.theme_actions: dict[str, QAction] = {}
+        for code, label in (("light", _("&Light")), ("dark", _("&Dark"))):
+            action = QAction(label, self)
+            action.setCheckable(True)
+            action.setData(code)
+            action.triggered.connect(lambda _checked=False, c=code: self._set_theme(c))
+            self.theme_group.addAction(action)
+            self.theme_actions[code] = action
+        active_theme_action = (
+            self.theme_actions.get(self.settings.theme) or self.theme_actions["light"]
+        )
+        active_theme_action.setChecked(True)
+
     def _create_menus(self) -> None:
         menu_bar = self.menuBar()
 
@@ -218,6 +236,9 @@ class MainWindow(QMainWindow):
         view_menu.addAction(self.output_dock.toggleViewAction())
         view_menu.addAction(self.diagnostics_dock.toggleViewAction())
         view_menu.addSeparator()
+        theme_menu = view_menu.addMenu(_("&Theme"))
+        for action in self.theme_group.actions():
+            theme_menu.addAction(action)
         language_menu = view_menu.addMenu(_("&Language"))
         for action in self.language_group.actions():
             language_menu.addAction(action)
@@ -457,10 +478,11 @@ class MainWindow(QMainWindow):
             )
             item.setData(
                 Qt.ItemDataRole.UserRole,
-                (editor, diagnostic.line - 1, diagnostic.column - 1),
+                (editor, diagnostic.line - 1, diagnostic.column - 1, diagnostic.severity),
             )
+            theme = current_theme()
             item.setForeground(
-                QColor("#d1242f") if diagnostic.severity == "error" else QColor("#bf8700")
+                QColor(theme.error if diagnostic.severity == "error" else theme.warning)
             )
             self.diagnostics_list.addItem(item)
         self.diagnostics_dock.show()
@@ -470,7 +492,7 @@ class MainWindow(QMainWindow):
         data = item.data(Qt.ItemDataRole.UserRole)
         if not data:
             return
-        editor, line, column = data
+        editor, line, column, _severity = data
         if isinstance(editor, PddlEditor):
             self.tabs.setCurrentWidget(editor)
             editor.goto_position(line, column)
@@ -583,6 +605,31 @@ class MainWindow(QMainWindow):
         box.exec()
         if box.clickedButton() is restart_button and self.close():
             QProcess.startDetached(sys.executable, ["-m", "pddl_gui"])
+
+    def _set_theme(self, name: str) -> None:
+        if name == self.settings.theme:
+            return
+        self.settings.theme = name
+        self.theme = apply_theme(QApplication.instance(), name)
+        action = self.theme_actions.get(name)
+        if action is not None and not action.isChecked():
+            action.setChecked(True)
+        for index in range(self.tabs.count()):
+            editor = self.tabs.widget(index)
+            if isinstance(editor, PddlEditor):
+                editor.apply_theme()
+        self.output_panel.apply_theme()
+        self._apply_diagnostics_theme()
+
+    def _apply_diagnostics_theme(self) -> None:
+        theme = current_theme()
+        for index in range(self.diagnostics_list.count()):
+            item = self.diagnostics_list.item(index)
+            data = item.data(Qt.ItemDataRole.UserRole)
+            if not data:
+                continue
+            severity = data[3] if len(data) > 3 else "warning"
+            item.setForeground(QColor(theme.error if severity == "error" else theme.warning))
 
     def _run_planner(self) -> None:
         if self.planner.is_running():
