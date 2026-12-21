@@ -9,6 +9,8 @@ Available in: [English](README.md) · [Español](README.es.md) · [Català](READ
 
 - Tabbed PDDL editor built on QScintilla with PDDL syntax highlighting
 - Matching-parenthesis highlighting, auto-closing `(`, and a paren-balance indicator
+- Find and replace in the editor (`Ctrl+F` / `Ctrl+H`, with regular expressions,
+  whole words, case sensitivity and wrap-around)
 - Syntax checking on save: structure, sections, actions, expressions, plus
   domain/problem cross-checks (domain name, undeclared predicates, arity mismatches)
 - Runs FF or Metric-FF asynchronously (`ff -o domain.pddl -f problem.pddl`) in a temp
@@ -17,6 +19,8 @@ Available in: [English](README.md) · [Español](README.es.md) · [Català](READ
 - Menu entries to configure each planner's path, switch between them, and save the
   planner output (Markdown, text or JSON)
 - English, Spanish and Catalan interface (View → Language)
+- Remembers the window geometry and the last used directory between sessions
+- Restores the open tabs from the previous session
 
 ## Requirements
 
@@ -122,11 +126,12 @@ src/pddl_gui/
 ├─ app.py                 entry point, language/translator setup
 ├─ main_window.py         menus, tabs, docks, save/validate/run workflow
 ├─ editor.py              PddlEditor (QScintilla widget)
+├─ find_replace_dialog.py find/replace dialog
 ├─ lexer.py               PDDL syntax highlighting
 ├─ i18n.py                gettext helpers and language resolution
 ├─ planner.py             QProcess-based FF / Metric-FF runner
 ├─ output_panel.py        raw/formatted output + save
-├─ settings.py            QSettings (planner paths, active planner, language, timeout)
+├─ settings.py            QSettings (planner paths, active planner, language, window state, session, timeout)
 ├─ locale/                gettext catalogs (pddl_gui.pot, es/, ca/)
 └─ pddl/                  Qt-free tokenizer, parser, validator, FF output parser
 babel.cfg                 gettext extraction mapping

@@ -11,6 +11,8 @@ Disponible en: [English](README.md) · [Español](README.es.md) · [Català](REA
 - Editor PDDL amb pestanyes basat en QScintilla i ressaltat de sintaxi PDDL
 - Ressaltat de parèntesis coincidents, tancament automàtic de `(` i indicador d'equilibri
   de parèntesis
+- Cerca i substitueix a l'editor (`Ctrl+F` / `Ctrl+H`, amb expressions regulars, paraules
+  senceres, distinció de majúscules i cerca circular)
 - Comprovació de sintaxi en desar: estructura, seccions, accions, expressions i
   comprovacions creuades entre domini i problema (nom del domini, predicats no
   declarats, discrepàncies d'aritat)
@@ -21,6 +23,8 @@ Disponible en: [English](README.md) · [Español](README.es.md) · [Català](REA
 - Entrades de menú per configurar el camí de cada planificador, canviar entre ells i
   desar la sortida del planificador (Markdown, text o JSON)
 - Interfície en anglès, espanyol i català (Visualitza → Idioma)
+- Recorda la geometria de la finestra i l'últim directori usat entre sessions
+- Restaura les pestanyes obertes de la sessió anterior
 
 ## Requisits
 
@@ -129,11 +133,12 @@ src/pddl_gui/
 ├─ app.py                 punt d'entrada, configuració d'idioma/traductors
 ├─ main_window.py         menús, pestanyes, taulers, flux desa/valida/executa
 ├─ editor.py              PddlEditor (giny QScintilla)
+├─ find_replace_dialog.py diàleg de cerca i substitució
 ├─ lexer.py               ressaltat de sintaxi PDDL
 ├─ i18n.py                utilitats de gettext i resolució d'idioma
 ├─ planner.py             executor de FF / Metric-FF basat en QProcess
 ├─ output_panel.py        sortida sense format/amb format + desa
-├─ settings.py            QSettings (camins dels planificadors, planificador actiu, idioma, temps d'espera)
+├─ settings.py            QSettings (camins dels planificadors, planificador actiu, idioma, estat de la finestra, sessió, temps d'espera)
 ├─ locale/                catàlegs gettext (pddl_gui.pot, es/, ca/)
 └─ pddl/                  tokenitzador, analitzador, validador i analitzador de sortida de FF sense Qt
 babel.cfg                 configuració d'extracció de gettext

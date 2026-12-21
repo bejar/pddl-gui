@@ -1,8 +1,10 @@
-"""Persisted application settings (planner paths, active planner, timeout)."""
+"""Persisted application settings (planner paths, active planner, language, window state)."""
 
 from __future__ import annotations
 
-from PyQt6.QtCore import QSettings
+import json
+
+from PyQt6.QtCore import QByteArray, QSettings
 
 DEFAULT_TIMEOUT_MS = 60_000
 
@@ -47,6 +49,51 @@ class Settings:
     def language(self, value: str) -> None:
         self._settings.setValue("ui/language", value)
         self._settings.sync()
+
+    @property
+    def last_directory(self) -> str:
+        """Directory of the last file opened or saved."""
+        return str(self._settings.value("files/last_directory", "") or "")
+
+    @last_directory.setter
+    def last_directory(self, directory: str) -> None:
+        self._settings.setValue("files/last_directory", directory)
+        self._settings.sync()
+
+    def save_window_state(self, window) -> None:
+        """Persist the window geometry, position and dock layout."""
+        self._settings.setValue("window/geometry", window.saveGeometry())
+        self._settings.setValue("window/state", window.saveState())
+        self._settings.sync()
+
+    def restore_window_state(self, window) -> None:
+        geometry = self._settings.value("window/geometry")
+        state = self._settings.value("window/state")
+        if geometry is not None:
+            window.restoreGeometry(QByteArray(geometry))
+        if state is not None:
+            window.restoreState(QByteArray(state))
+
+    def save_session(self, paths: list[str], active_index: int) -> None:
+        """Persist the open file tabs and the active tab index."""
+        self._settings.setValue("session/open_files", json.dumps(paths))
+        self._settings.setValue("session/active_index", int(active_index))
+        self._settings.sync()
+
+    def load_session(self) -> tuple[list[str], int]:
+        raw = self._settings.value("session/open_files", "")
+        try:
+            paths = json.loads(raw) if raw else []
+        except (TypeError, ValueError):
+            paths = []
+        if not isinstance(paths, list):
+            paths = []
+        paths = [path for path in paths if isinstance(path, str)]
+        try:
+            active_index = int(self._settings.value("session/active_index", 0))
+        except (TypeError, ValueError):
+            active_index = 0
+        return paths, active_index
 
     @property
     def ff_path(self) -> str:

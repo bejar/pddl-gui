@@ -11,6 +11,8 @@ Disponible en: [English](README.md) · [Español](README.es.md) · [Català](REA
 - Editor PDDL con pestañas basado en QScintilla y resaltado de sintaxis PDDL
 - Resaltado de paréntesis coincidentes, cierre automático de `(` e indicador de
   equilibrio de paréntesis
+- Buscar y reemplazar en el editor (`Ctrl+F` / `Ctrl+H`, con expresiones regulares,
+  palabras completas, distinción de mayúsculas y búsqueda circular)
 - Comprobación de sintaxis al guardar: estructura, secciones, acciones, expresiones y
   verificaciones cruzadas entre dominio y problema (nombre del dominio, predicados no
   declarados, discrepancias de aridad)
@@ -21,6 +23,8 @@ Disponible en: [English](README.md) · [Español](README.es.md) · [Català](REA
 - Entradas de menú para configurar la ruta de cada planificador, cambiar entre ellos y
   guardar la salida del planificador (Markdown, texto o JSON)
 - Interfaz en inglés, español y catalán (Ver → Idioma)
+- Recuerda la geometría de la ventana y el último directorio usado entre sesiones
+- Restaura las pestañas abiertas de la sesión anterior
 
 ## Requisitos
 
@@ -129,11 +133,12 @@ src/pddl_gui/
 ├─ app.py                 punto de entrada, configuración de idioma/traductores
 ├─ main_window.py         menús, pestañas, paneles, flujo guardar/validar/ejecutar
 ├─ editor.py              PddlEditor (widget QScintilla)
+├─ find_replace_dialog.py diálogo de buscar y reemplazar
 ├─ lexer.py               resaltado de sintaxis PDDL
 ├─ i18n.py                utilidades de gettext y resolución de idioma
 ├─ planner.py             ejecutor de FF / Metric-FF basado en QProcess
 ├─ output_panel.py        salida sin formato/con formato + guardado
-├─ settings.py            QSettings (rutas de planificadores, planificador activo, idioma, tiempo de espera)
+├─ settings.py            QSettings (rutas de planificadores, planificador activo, idioma, estado de la ventana, sesión, tiempo de espera)
 ├─ locale/                catálogos gettext (pddl_gui.pot, es/, ca/)
 └─ pddl/                  tokenizador, analizador, validador y analizador de salida de FF sin Qt
 babel.cfg                 configuración de extracción de gettext

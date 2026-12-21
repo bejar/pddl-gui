@@ -21,6 +21,7 @@ from PyQt6.QtWidgets import (
 
 from . import __version__
 from .editor import PddlEditor
+from .find_replace_dialog import FindReplaceDialog
 from .i18n import _, ngettext
 from .output_panel import OutputPanel
 from .pddl.validator import (
@@ -57,11 +58,15 @@ class MainWindow(QMainWindow):
         self.tabs.currentChanged.connect(self._update_status)
         self.setCentralWidget(self.tabs)
 
+        self._find_dialog: FindReplaceDialog | None = None
+
         self._create_actions()
         self._create_docks()
         self._create_menus()
         self._create_status_bar()
-        self._new_file()
+        self.settings.restore_window_state(self)
+        self._restore_session()
+        self._update_editor_actions()
 
     # -- setup ------------------------------------------------------------
 
@@ -126,6 +131,22 @@ class MainWindow(QMainWindow):
         self.save_output_action.setEnabled(False)
         self.save_output_action.triggered.connect(lambda: self.output_panel.save_output(self))
 
+        self.find_action = QAction(_("&Find…"), self)
+        self.find_action.setShortcut(QKeySequence("Ctrl+F"))
+        self.find_action.triggered.connect(lambda: self._show_find_dialog(replace=False))
+
+        self.replace_action = QAction(_("R&eplace…"), self)
+        self.replace_action.setShortcut(QKeySequence("Ctrl+H"))
+        self.replace_action.triggered.connect(lambda: self._show_find_dialog(replace=True))
+
+        self.find_next_action = QAction(_("Find &Next"), self)
+        self.find_next_action.setShortcut(QKeySequence("F3"))
+        self.find_next_action.triggered.connect(self._find_next)
+
+        self.find_previous_action = QAction(_("Find Pre&vious"), self)
+        self.find_previous_action.setShortcut(QKeySequence("Shift+F3"))
+        self.find_previous_action.triggered.connect(self._find_previous)
+
         self.about_action = QAction(_("&About"), self)
         self.about_action.triggered.connect(self._show_about)
 
@@ -187,6 +208,12 @@ class MainWindow(QMainWindow):
             action.triggered.connect(lambda _checked=False, m=method: self._call_editor(m))
             edit_menu.addAction(action)
 
+        edit_menu.addSeparator()
+        edit_menu.addAction(self.find_action)
+        edit_menu.addAction(self.replace_action)
+        edit_menu.addAction(self.find_next_action)
+        edit_menu.addAction(self.find_previous_action)
+
         view_menu = menu_bar.addMenu(_("&View"))
         view_menu.addAction(self.output_dock.toggleViewAction())
         view_menu.addAction(self.diagnostics_dock.toggleViewAction())
@@ -236,6 +263,17 @@ class MainWindow(QMainWindow):
     def _pddl_filter() -> str:
         return _("PDDL files (*.pddl *.PDDL);;All files (*)")
 
+    def _last_directory(self) -> str:
+        directory = self.settings.last_directory
+        if directory and os.path.isdir(directory):
+            return directory
+        return os.path.expanduser("~")
+
+    def _remember_directory(self, path: str) -> None:
+        directory = os.path.dirname(os.path.abspath(path))
+        if os.path.isdir(directory):
+            self.settings.last_directory = directory
+
     # -- documents ---------------------------------------------------------
 
     def _current_editor(self) -> PddlEditor | None:
@@ -253,6 +291,21 @@ class MainWindow(QMainWindow):
         editor.textChanged.connect(lambda e=editor: self._on_editor_changed(e))
         editor.cursorPositionChanged.connect(self._update_status)
         editor.setFocus()
+        self._update_editor_actions()
+
+    def _update_editor_actions(self) -> None:
+        has_editor = self.tabs.count() > 0
+        for action in (
+            self.save_action,
+            self.save_as_action,
+            self.close_tab_action,
+            self.find_action,
+            self.replace_action,
+            self.find_next_action,
+            self.find_previous_action,
+            self.run_planner_action,
+        ):
+            action.setEnabled(has_editor)
 
     def _new_file(self) -> None:
         editor = PddlEditor()
@@ -260,24 +313,61 @@ class MainWindow(QMainWindow):
 
     def _open_file(self) -> None:
         path, _selected = QFileDialog.getOpenFileName(
-            self, _("Open PDDL file"), "", self._pddl_filter()
+            self, _("Open PDDL file"), self._last_directory(), self._pddl_filter()
         )
         if not path:
             return
+        self._remember_directory(path)
+        editor = self._open_editor(path)
+        if editor is not None:
+            self.tabs.setCurrentWidget(editor)
+
+    def _open_editor(self, path: str, show_diagnostics: bool = True) -> PddlEditor | None:
+        """Open *path* in a tab, reusing an existing tab when already open."""
         for index in range(self.tabs.count()):
             editor = self.tabs.widget(index)
             if isinstance(editor, PddlEditor) and editor.file_path == path:
-                self.tabs.setCurrentIndex(index)
-                return
+                return editor
         try:
             text = Path(path).read_text(encoding="utf-8")
         except OSError as exc:
-            QMessageBox.critical(self, _("Open failed"), str(exc))
-            return
+            if show_diagnostics:
+                QMessageBox.critical(self, _("Open failed"), str(exc))
+            return None
         editor = PddlEditor(file_path=path)
         editor.set_text(text)
         self._add_editor_tab(editor, os.path.basename(path))
-        self._validate_and_show(editor)
+        if show_diagnostics:
+            self._validate_and_show(editor)
+        else:
+            editor.show_diagnostics(self._validate_editor(editor))
+        return editor
+
+    def _restore_session(self) -> None:
+        paths, active_index = self.settings.load_session()
+        if not paths:
+            return
+        failed = 0
+        opened: set[str] = set()
+        for path in paths:
+            if path in opened:
+                continue
+            if not os.path.isfile(path):
+                failed += 1
+                continue
+            if self._open_editor(path, show_diagnostics=False) is not None:
+                opened.add(path)
+            else:
+                failed += 1
+        if self.tabs.count():
+            self.tabs.setCurrentIndex(max(0, min(active_index, self.tabs.count() - 1)))
+        if failed:
+            message = ngettext(
+                "Could not reopen {count} file from the last session.",
+                "Could not reopen {count} files from the last session.",
+                failed,
+            ).format(count=failed)
+            self.statusBar().showMessage(message, 8000)
 
     def _close_current_tab(self) -> None:
         self._close_tab(self.tabs.currentIndex())
@@ -304,8 +394,7 @@ class MainWindow(QMainWindow):
                     return
         self.tabs.removeTab(index)
         editor.deleteLater()
-        if self.tabs.count() == 0:
-            self._new_file()
+        self._update_editor_actions()
 
     def _tab_title(self, editor: PddlEditor) -> str:
         name = os.path.basename(editor.file_path) if editor.file_path else "untitled.pddl"
@@ -419,7 +508,11 @@ class MainWindow(QMainWindow):
         if editor is None:
             return False
         kind = classify(editor.text())
-        default = editor.file_path or ("problem.pddl" if kind == "problem" else "domain.pddl")
+        if editor.file_path:
+            default = editor.file_path
+        else:
+            name = "problem.pddl" if kind == "problem" else "domain.pddl"
+            default = os.path.join(self._last_directory(), name)
         path, _selected = QFileDialog.getSaveFileName(
             self, _("Save PDDL file"), default, self._pddl_filter()
         )
@@ -437,6 +530,7 @@ class MainWindow(QMainWindow):
             return False
         editor.file_path = path
         editor.is_modified = False
+        self._remember_directory(path)
         index = self.tabs.indexOf(editor)
         if index != -1:
             self.tabs.setTabText(index, os.path.basename(path))
@@ -557,6 +651,30 @@ class MainWindow(QMainWindow):
                 _("{planner}: no plan found.").format(planner=run.planner_name), 8000
             )
 
+    # -- find and replace ---------------------------------------------------
+
+    def _find_replace_dialog(self) -> FindReplaceDialog:
+        if self._find_dialog is None:
+            self._find_dialog = FindReplaceDialog(self._current_editor, self)
+        return self._find_dialog
+
+    def _show_find_dialog(self, replace: bool = False) -> None:
+        self._find_replace_dialog().open_for(replace)
+
+    def _find_next(self) -> None:
+        dialog = self._find_replace_dialog()
+        if dialog.search_edit.text():
+            dialog.find_next()
+        else:
+            dialog.open_for(replace=False)
+
+    def _find_previous(self) -> None:
+        dialog = self._find_replace_dialog()
+        if dialog.search_edit.text():
+            dialog.find_previous()
+        else:
+            dialog.open_for(replace=False)
+
     # -- misc ---------------------------------------------------------------
 
     def _show_about(self) -> None:
@@ -590,4 +708,16 @@ class MainWindow(QMainWindow):
             if answer != QMessageBox.StandardButton.Yes:
                 event.ignore()
                 return
+
+        paths: list[str] = []
+        active_index = 0
+        current_index = self.tabs.currentIndex()
+        for index in range(self.tabs.count()):
+            editor = self.tabs.widget(index)
+            if isinstance(editor, PddlEditor) and editor.file_path:
+                if index <= current_index:
+                    active_index = len(paths)
+                paths.append(editor.file_path)
+        self.settings.save_session(paths, active_index)
+        self.settings.save_window_state(self)
         event.accept()
