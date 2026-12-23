@@ -64,6 +64,19 @@ class Settings:
         self._settings.sync()
 
     @property
+    def autocompletion(self) -> bool:
+        """Whether editor autocompletion is enabled."""
+        value = self._settings.value("ui/autocompletion", True)
+        if isinstance(value, str):
+            return value.strip().lower() not in ("false", "0", "")
+        return bool(value)
+
+    @autocompletion.setter
+    def autocompletion(self, enabled: bool) -> None:
+        self._settings.setValue("ui/autocompletion", bool(enabled))
+        self._settings.sync()
+
+    @property
     def last_directory(self) -> str:
         """Directory of the last file opened or saved."""
         return str(self._settings.value("files/last_directory", "") or "")

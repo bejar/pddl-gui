@@ -189,6 +189,11 @@ class MainWindow(QMainWindow):
         )
         active_theme_action.setChecked(True)
 
+        self.autocompletion_action = QAction(_("&Autocompletion"), self)
+        self.autocompletion_action.setCheckable(True)
+        self.autocompletion_action.setChecked(self.settings.autocompletion)
+        self.autocompletion_action.toggled.connect(self._set_autocompletion)
+
     def _create_menus(self) -> None:
         menu_bar = self.menuBar()
 
@@ -236,6 +241,7 @@ class MainWindow(QMainWindow):
         view_menu.addAction(self.output_dock.toggleViewAction())
         view_menu.addAction(self.diagnostics_dock.toggleViewAction())
         view_menu.addSeparator()
+        view_menu.addAction(self.autocompletion_action)
         theme_menu = view_menu.addMenu(_("&Theme"))
         for action in self.theme_group.actions():
             theme_menu.addAction(action)
@@ -307,6 +313,7 @@ class MainWindow(QMainWindow):
             getattr(editor, method)()
 
     def _add_editor_tab(self, editor: PddlEditor, title: str) -> None:
+        editor.set_autocompletion_enabled(self.settings.autocompletion)
         index = self.tabs.addTab(editor, title)
         self.tabs.setCurrentIndex(index)
         editor.textChanged.connect(lambda e=editor: self._on_editor_changed(e))
@@ -605,6 +612,13 @@ class MainWindow(QMainWindow):
         box.exec()
         if box.clickedButton() is restart_button and self.close():
             QProcess.startDetached(sys.executable, ["-m", "pddl_gui"])
+
+    def _set_autocompletion(self, enabled: bool) -> None:
+        self.settings.autocompletion = enabled
+        for index in range(self.tabs.count()):
+            editor = self.tabs.widget(index)
+            if isinstance(editor, PddlEditor):
+                editor.set_autocompletion_enabled(enabled)
 
     def _set_theme(self, name: str) -> None:
         if name == self.settings.theme:

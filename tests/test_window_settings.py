@@ -128,6 +128,25 @@ def test_untitled_tabs_are_not_restored(qt_app, isolated_settings):
     restored.close()
 
 
+def test_autocompletion_toggle_persists(qt_app, isolated_settings):
+    window = MainWindow()
+    assert window.settings.autocompletion is True
+    assert window.autocompletion_action.isChecked()
+
+    window.autocompletion_action.setChecked(False)
+    assert window.settings.autocompletion is False
+    window._new_file()
+    assert not window.tabs.widget(0).autocompletion_enabled
+    window.close()
+
+    restored = MainWindow()
+    assert restored.settings.autocompletion is False
+    assert not restored.autocompletion_action.isChecked()
+    restored._new_file()
+    assert not restored.tabs.widget(0).autocompletion_enabled
+    restored.close()
+
+
 def test_theme_persists_between_sessions(qt_app, isolated_settings):
     window = MainWindow()
     assert window.settings.theme == "light"

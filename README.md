@@ -9,6 +9,7 @@ Available in: [English](README.md) · [Español](README.es.md) · [Català](READ
 
 - Tabbed PDDL editor built on QScintilla with PDDL syntax highlighting
 - Matching-parenthesis highlighting, auto-closing `(`, and a paren-balance indicator
+- Autocompletion of PDDL keywords (`Ctrl+Space`, toggle in View → Autocompletion)
 - Section-tinted highlighting for predicates, functions, actions, objects, init and metric
 - Find and replace in the editor (`Ctrl+F` / `Ctrl+H`, with regular expressions,
   whole words, case sensitivity and wrap-around)
@@ -136,7 +137,7 @@ src/pddl_gui/
 ├─ settings.py            QSettings (planner paths, active planner, language, window state, session, timeout)
 ├─ theme.py               light/dark color themes
 ├─ locale/                gettext catalogs (pddl_gui.pot, es/, ca/)
-└─ pddl/                  Qt-free tokenizer, parser, validator, FF output parser
+└─ pddl/                  Qt-free tokenizer, parser, validator, completion vocabulary, FF output parser
 babel.cfg                 gettext extraction mapping
 resources/examples/       sample gripper domain and problem
 tests/                    pytest suite

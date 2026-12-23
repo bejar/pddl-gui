@@ -2,10 +2,16 @@
 
 from __future__ import annotations
 
-from PyQt6.QtGui import QColor
+from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QColor, QKeySequence, QShortcut
 from PyQt6.Qsci import QsciScintilla
 
 from .lexer import PddlLexer
+from .pddl.completion import (
+    WORD_CHARACTERS,
+    completion_candidates,
+    word_prefix,
+)
 from .pddl.tokenizer import TokenKind, tokenize
 from .pddl.validator import Diagnostic
 from .theme import current_theme
@@ -21,6 +27,7 @@ class PddlEditor(QsciScintilla):
         super().__init__(parent)
         self.file_path = file_path
         self.is_modified = False
+        self.autocompletion_enabled = True
 
         self.setUtf8(True)
         self.SendScintilla(QsciScintilla.SCI_SETSTYLEBITS, 8)
@@ -39,6 +46,7 @@ class PddlEditor(QsciScintilla):
 
         self._lexer = PddlLexer(self)
         self.setLexer(self._lexer)
+        self._setup_autocompletion()
 
         self.markerDefine(QsciScintilla.MarkerSymbol.Circle, ERROR_MARKER)
         self.markerDefine(QsciScintilla.MarkerSymbol.Circle, WARNING_MARKER)
@@ -69,6 +77,46 @@ class PddlEditor(QsciScintilla):
         self._lexer.apply_theme()
         self.recolor()
 
+    def _setup_autocompletion(self) -> None:
+        self.SendScintilla(QsciScintilla.SCI_SETWORDCHARS, WORD_CHARACTERS.encode("ascii"))
+        self.SendScintilla(QsciScintilla.SCI_AUTOCSETIGNORECASE, True)
+        self._completion_shortcut = QShortcut(QKeySequence("Ctrl+Space"), self)
+        self._completion_shortcut.setContext(Qt.ShortcutContext.WidgetShortcut)
+        self._completion_shortcut.activated.connect(lambda: self._show_completion(force=True))
+
+    def _caret_in_comment(self) -> bool:
+        line, index = self.getCursorPosition()
+        return ";" in self.text(line)[:index]
+
+    def _show_completion(self, force: bool = False) -> None:
+        if not self.autocompletion_enabled:
+            return
+        if self._caret_in_comment():
+            self.cancelList()
+            return
+        if self.isListActive():
+            if not force:
+                return
+            self.cancelList()
+        position = self.SendScintilla(QsciScintilla.SCI_GETCURRENTPOS)
+        prefix = word_prefix(self.text(), position)
+        if not force and len(prefix) < 2:
+            return
+        candidates = completion_candidates(prefix)
+        if not candidates:
+            return
+        self.SendScintilla(
+            QsciScintilla.SCI_AUTOCSHOW,
+            len(prefix),
+            " ".join(candidates).encode("utf-8"),
+        )
+
+    def set_autocompletion_enabled(self, enabled: bool) -> None:
+        """Turn autocompletion on or off for this editor."""
+        self.autocompletion_enabled = enabled
+        if not enabled:
+            self.cancelList()
+
     def _on_text_changed(self) -> None:
         self.is_modified = True
 
@@ -79,6 +127,14 @@ class PddlEditor(QsciScintilla):
             self.setCursorPosition(line, index + 1)
             return
         super().keyPressEvent(event)
+        text = event.text()
+        if len(text) != 1 or not text.isprintable():
+            return
+        if self.isListActive():
+            if self._caret_in_comment():
+                self.cancelList()
+            return
+        self._show_completion()
 
     def set_text(self, text: str) -> None:
         self.setText(text)

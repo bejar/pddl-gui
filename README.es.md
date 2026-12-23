@@ -11,6 +11,8 @@ Disponible en: [English](README.md) · [Español](README.es.md) · [Català](REA
 - Editor PDDL con pestañas basado en QScintilla y resaltado de sintaxis PDDL
 - Resaltado de paréntesis coincidentes, cierre automático de `(` e indicador de
   equilibrio de paréntesis
+- Autocompletado de palabras clave PDDL
+  (`Ctrl+Espacio`, se activa o desactiva en Ver → Autocompletado)
 - Resaltado con fondo tintado por sección para predicados, funciones, acciones,
   objetos, init y metric
 - Buscar y reemplazar en el editor (`Ctrl+F` / `Ctrl+H`, con expresiones regulares,
@@ -144,7 +146,7 @@ src/pddl_gui/
 ├─ settings.py            QSettings (rutas de planificadores, planificador activo, idioma, estado de la ventana, sesión, tiempo de espera)
 ├─ theme.py               temas de color claro/oscuro
 ├─ locale/                catálogos gettext (pddl_gui.pot, es/, ca/)
-└─ pddl/                  tokenizador, analizador, validador y analizador de salida de FF sin Qt
+└─ pddl/                  tokenizador, analizador, validador, vocabulario de autocompletado y analizador de salida de FF sin Qt
 babel.cfg                 configuración de extracción de gettext
 resources/examples/       dominio y problema de ejemplo (gripper)
 tests/                    suite de pytest
